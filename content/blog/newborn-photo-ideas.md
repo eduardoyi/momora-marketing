@@ -56,7 +56,7 @@ For all of these, move your phone closer instead of pinching to zoom. [Digital z
 
 6. **A hand around your finger.** Let your baby grip your pinky near a window, then tap your screen right on their knuckles to lock focus.
 
-![Close-up of a newborn in a floral sleeper holding an adult's finger in a tiny fist on a pale blanket.](https://img.figurehost.com/images/9cc2bbc5-2b9f-4d5d-ba47-d07fe85b0798/e950aae9-959b-494f-9814-32b74c7e8af5/final-1796037708387.webp "Moving closer instead of pinching to zoom keeps fleeting details like tiny creases and flaky newborn skin crisp.")
+![Close-up of a newborn in a floral sleeper holding an adult's finger in a tiny fist on a pale blanket.](https://img.figurehost.com/images/9cc2bbc5-2b9f-4d5d-ba47-d07fe85b0798/e950aae9-959b-494f-9814-32b74c7e8af5/edited-1796048216894.webp "Moving closer instead of pinching to zoom keeps fleeting details like tiny creases and flaky newborn skin crisp.")
 
 7. **Tiny feet.** Cup their heels in your palm or catch them peeking out of a swaddle. Take this one now; those feet will never be this clean again.
 8. **Hair and ear fuzz.** Angle your baby so window light hits the side of their head. Side lighting catches the cowlick and the fine fuzz on their ears and shoulders.
