@@ -68,7 +68,7 @@ Sources: [Tinybeans on the App Store](https://apps.apple.com/us/app/tinybeans-pr
 
 Three tradeoffs decide most choices.
 
-Storage first. FamilyAlbum's free tier takes unlimited uploads if each video stays under two minutes. Tinybeans' free plan stops at 20 uploads a month, which a newborn's first week can burn through.
+Storage first. FamilyAlbum's free tier takes unlimited uploads if each video stays under two minutes. Tinybeans' free plan stops at 20 uploads a month, which a newborn's first week of [photos](/blog/newborn-photo-ideas/) can burn through.
 
 Then grandparents. FamilyAlbum and Tinybeans let relatives follow along from a browser or email, and our guide to [photo sharing for grandparents](/blog/private-family-social-media-apps/) compares more options. Momora asks every viewer to sign in through the app. For a grandparent who doesn't install apps, that's a real hurdle.
 

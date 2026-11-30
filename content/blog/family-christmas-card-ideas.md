@@ -38,7 +38,7 @@ A [year of photos](/year-in-review-photo-book/) also tells grandparents more tha
 
 **2. A best-of-the-year collage.** Use one photo per season, or one per month. It suits toddlers well, because a collage hides the fact that nobody held still for any single frame. Tip: go through one month at a time, heart the keepers, then choose from the hearts. iPhone Photos can [search by date or place](https://support.apple.com/guide/iphone/search-for-photos-and-videos-iph392d77d5f/ios), which helps when "March" is a blur.
 
-**3. A baby's first-year growth strip.** Use a row of [monthly baby photos](/baby-book/), from newborn to almost walking. It works best for babies, since a baby changes visibly every month. Tip: the photos don't need to match. Pick shots where the face is well lit, and the change still shows.
+**3. A baby's first-year growth strip.** Use a row of [monthly baby photos](/baby-book/), from [newborn](/blog/newborn-photo-ideas/) to almost walking. It works best for babies, since a baby changes visibly every month. Tip: the photos don't need to match. Pick shots where the face is well lit, and the change still shows.
 
 ![A row of twelve baby photos labelled newborn through 11 months, showing the same baby growing from a sleeping newborn to standing.](https://img.figurehost.com/images/f1b0d5ec-ebb8-41d5-9cf1-c71b56ee59a5/a4e9ea2c-1c67-4ce8-8fc5-24b2e61b56ae/edited-1795448249770.webp)
 

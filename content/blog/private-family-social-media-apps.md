@@ -33,7 +33,7 @@ Family is the main reason most parents post at all. Among parents who share abou
 
 A private app narrows the audience to the people you invite. It doesn't stop copies. Even with tight settings, [anything posted online can be screenshotted, saved or reshared](https://www.healthychildren.org/English/family-life/Media/Pages/Sharenting-5-Questions-to-Ask-Before-You-Post.aspx). Pediatricians also suggest [thinking about how your child may feel about a post later](https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/sharing-photos-and-videos-of-children-on-social-media/).
 
-Photos can also give away where you are. Phones can store location inside the file, and the background can show a daycare sign or a house number.
+Photos can also give away where you are, which matters most for the first weeks of [newborn photos](/blog/newborn-photo-ideas/) taken at home. Phones can store location inside the file, and the background can show a daycare sign or a house number.
 
 <figure class="coauthor-widget"><iframe src="https://0d751058050a8c92.figurehost.com/w/8882d1a4-507f-4c35-bece-b15797b8adf3" title="A cute photo of June can reveal where she is, through a daycare sign, a house number or the same park every Saturday, even with no location tag." loading="lazy" sandbox="allow-scripts" width="100%" height="707" frameborder="0"></iframe></figure>
 
