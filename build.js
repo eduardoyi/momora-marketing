@@ -257,6 +257,9 @@ function copyStaticFiles() {
                     extraCss: '',
                     extraScripts: ''
                 };
+            } else if (filename === 'pass') {
+                const config = JSON.stringify({ url: process.env.MOMORA_SUPABASE_URL || '', anonKey: process.env.MOMORA_SUPABASE_ANON_KEY || '' }).replace(/</g, '\\u003c');
+                options = { extraHead: '<script>window.MOMORA_PASS_CONFIG=' + config + ';</script>', extraScripts: '<script src="/js/pass-script.js"></script>' };
             } else if (filename === 'invite') {
                 options = {
                     title: 'Join your family on Momora',
@@ -272,7 +275,11 @@ function copyStaticFiles() {
             
             // Determine output path
             let outputPath;
-            if (filename === 'faq') {
+            if (filename === 'pass') {
+                const passDir = path.join(OUTPUT_DIR, 'pass');
+                fs.mkdirSync(passDir, { recursive: true });
+                outputPath = path.join(passDir, 'index.html');
+            } else if (filename === 'faq') {
                 const faqDir = path.join(OUTPUT_DIR, 'faq');
                 if (!fs.existsSync(faqDir)) {
                     fs.mkdirSync(faqDir, { recursive: true });

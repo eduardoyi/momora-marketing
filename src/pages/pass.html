@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Your friends pass · Momora</title>
+  <link rel="stylesheet" href="/css/redesign.css">
+  <link rel="stylesheet" href="/css/pass.css">
+  {{EXTRA_HEAD}}
+</head>
+<body class="pass">
+  <header class="header"><div class="container">
+    <a class="logo" href="/" aria-label="Momora home"><span class="brand-name">Momora</span><span class="brand-dot" aria-hidden="true"></span></a>
+  </div></header>
+  <main class="pass-layout">
+    <div class="pass-content">
+      <section id="intro">
+        <h1>30 days of Momora Plus, on us.</h1>
+        <p>Your pass starts when you claim it. No card or automatic charges.</p>
+        <form id="email-form">
+          <label for="email">Your email</label>
+          <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <button type="submit">Email me a code</button>
+        </form>
+        <p class="fine">When your pass ends, you can still read and export your memories. Subscribe to add more.</p>
+      </section>
+      <section id="verify" hidden>
+        <h1>Check your email.</h1>
+        <p>Enter the code sent to <strong id="sent-email"></strong>.</p>
+        <form id="code-form">
+          <label for="code">6-digit code</label>
+          <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+          <button type="submit">Claim my pass</button>
+        </form>
+        <div class="actions"><button id="resend" type="button">Resend code</button><button id="change-email" type="button">Change email</button></div>
+      </section>
+      <section id="success" hidden>
+        <h1>Your pass is ready.</h1>
+        <p>Start your journal in Momora with <strong id="claimed-email"></strong>.</p>
+        <div class="badges">
+          <a href="https://apps.apple.com/us/app/usemomora/id6745403572"><img src="/assets/images/brand/badge-app-store.svg" alt="Download on the App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.memora.app"><img src="/assets/images/brand/badge-google-play.png" alt="Get it on Google Play"></a>
+        </div>
+        <p class="fine">Free through <strong id="end-date"></strong>.</p>
+      </section>
+      <section id="unavailable" hidden>
+        <h1>This link won’t open a pass.</h1>
+        <p>Try the original link your friend sent. Already claimed your pass? Open Momora with the same email.</p>
+      </section>
+      <section id="already" hidden>
+        <h1>You already have Momora Plus.</h1>
+        <p>Open Momora to visit your journal. This pass is still available.</p>
+      </section>
+      <p id="message" role="status" aria-live="polite"></p>
+      <noscript>Turn on JavaScript to claim your pass.</noscript>
+    </div>
+    <aside class="pass-art" aria-hidden="true">
+      <img class="snapshot swing" src="/assets/images/home/photo-maya-swing.webp" alt="">
+      <img class="snapshot drawing" src="/assets/images/home/art-rainbow.webp" alt="">
+    </aside>
+  </main>
+  {{EXTRA_SCRIPTS}}
+</body>
+</html>
