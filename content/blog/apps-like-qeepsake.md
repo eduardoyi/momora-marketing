@@ -59,7 +59,7 @@ Only Qeepsake works by text message. The Short Years and BabyPage keep the promp
 
 The Short Years is the closest match to Qeepsake's "answer a question, get a book" idea, with a one-time price instead of a subscription. According to its [App Store listing](https://apps.apple.com/us/app/the-short-years-baby-book/id1327539226), the app sends a weekly reminder to upload a photo and answer a few questions, then turns your text, photos and video into baby book pages. After you buy the book, pages are printed and shipped each time you finish three chapters.
 
-As of November 2026, [the book costs from $129](https://www.theshortyearsbooks.com/shop/the-short-years-baby-book), with a fabric cover, three rings, 19 chapters covering pregnancy through the first birthday, and printing and shipping of the pages included. The Toddler Years add-on, which extends the book through age five, is $89 at purchase or $99 later. The app itself is free.
+As of November 2026, [the book costs from $129](https://www.theshortyearsbooks.com/shop/the-short-years-baby-book), with a fabric cover, three rings, 19 chapters covering [pregnancy](/blog/pregnancy-journal-entries/) through the first birthday, and printing and shipping of the pages included. The Toddler Years add-on, which extends the book through age five, is $89 at purchase or $99 later. The app itself is free.
 
 The limitation is shape. It's one structured book with fixed chapters, so the funny thing your toddler said in month 14 needs a home outside the first-year chapters unless you add The Toddler Years. The site doesn't describe family sharing.
 
