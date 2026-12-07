@@ -123,7 +123,7 @@ The everyday shots in this list are the ones you will actually look back on anyw
 
 Turn on automatic cloud backup or copy your camera roll to a computer, so a dropped phone does not wipe out the first month. (If the library is already a mess, here are [photo organization programs for every type of library](/blog/photo-organization-programs/).)
 
-Each week, pick a few favorites and add one line of context: who was there, what happened, and how old the baby was. Those details fade fast on broken sleep, and they are what turns a folder of photos into a [baby book](/baby-book/).
+Each week, pick a few favorites and add one line of context: who was there, what happened, and how old the baby was. If you kept [pregnancy journal entries](/blog/pregnancy-journal-entries/), it's the same one-line habit, carried on. Those details fade fast on broken sleep, and they are what turns a folder of photos into a [baby book](/baby-book/).
 
 If you would rather skip public feeds, share the photos with family through a [private family photo sharing app](/blog/private-family-social-media-apps/). When you are ready, print a [newborn photo book](/newborn-photo-book/). One option is Momora (we make it), a private family memory journal app for iOS and Android. You save photos, videos, voice notes and text on a private timeline that only invited family can see, and Momora lays out a printed lay-flat memory book from those saved memories.
 

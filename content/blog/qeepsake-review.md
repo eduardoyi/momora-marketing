@@ -103,7 +103,7 @@ Check photos before you pay. Qeepsake says the [preview is a scaled-down replica
 
 | Product | What it is | Price |
 | --- | --- | --- |
-| [Chapter Book](https://help.qeepsake.com/article/161-what-are-qeepsake-chapter-books) | Preselected prompts for one topic, such as pregnancy, IVF, NICU, adoption, school or holidays; needs at least 30 answered prompts in the chapter | $20 softcover or $40 hardcover (30 pages), plus shipping |
+| [Chapter Book](https://help.qeepsake.com/article/161-what-are-qeepsake-chapter-books) | Preselected prompts for one topic, such as [pregnancy](/blog/pregnancy-journal-entries/), IVF, NICU, adoption, school or holidays; needs at least 30 answered prompts in the chapter | $20 softcover or $40 hardcover (30 pages), plus shipping |
 | [Story Book](https://help.qeepsake.com/article/160-what-are-qeepsake-story-books) | 8.5 × 8.5 inch hardcover layflat book of premade stories or a blank template | $34.99, plus $12 US or $15 Canada shipping |
 | [Photo Cards](https://help.qeepsake.com/article/162-what-are-qeepsake-photo-cards) | Packs of 10 cardstock prints of your journal photos, without the journal text | $7.99 (3 × 3) or $8.99 (4 × 6), plus $2.99 shipping |
 
