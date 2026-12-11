@@ -38,4 +38,4 @@ Same as the friends pass: `npm run build` reads `MOMORA_SUPABASE_URL` and `MOMOR
 
 ## Extending
 
-Add a new status by extending `describe()` in `gift-manage-script.js` and a test in `tests/gift.test.js`. Run `node --test tests/*.test.js` and `npm run build`. The flows have not been tested against live Stripe, Auth or the database.
+Add a new status by extending `describe()` in `gift-manage-script.js` and a test in `tests/gift.test.js`. Run `node --test tests/*.test.js` and `npm run build`. Both delivery options were tested end to end in Stripe test mode on 2026-12-11. A claim through Auth on the live project has not been tested.
