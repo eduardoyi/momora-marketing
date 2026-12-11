@@ -30,10 +30,15 @@
     return children ? "The story of " + children : "The story of your family";
   }
 
-  // Long notes get smaller type so 600 characters still fit above the QR code.
-  function noteClass(note) {
-    var length = (note || "").length;
-    return length > 380 ? "is-longer" : length > 180 ? "is-long" : "";
+  // Sets the note as large as the space above the dashed line allows. Sizes are in cqw, so the
+  // result is the same on screen and on paper.
+  function fitNote(note) {
+    var letter = note.parentNode;
+    if (!letter) return;
+    for (var size = 9; size >= 2.5; size -= 0.25) {
+      note.style.fontSize = size + "cqw";
+      if (letter.scrollHeight <= letter.clientHeight) return;
+    }
   }
 
   // Resizes a picked photo in the browser and resolves to a JPEG data URL, or "" if it can't be read.
@@ -59,5 +64,5 @@
     });
   }
 
-  window.MomoraGiftCard = { load: load, save: save, titleFor: titleFor, noteClass: noteClass, readPhoto: readPhoto };
+  window.MomoraGiftCard = { load: load, save: save, titleFor: titleFor, fitNote: fitNote, readPhoto: readPhoto };
 })();

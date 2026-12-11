@@ -66,7 +66,6 @@
     $("card-to").textContent = "For " + gift.recipientName;
     $("card-book").hidden = gift.product !== "year_book";
     $("card-note").textContent = gift.note || "";
-    $("card-note").className = "card-note " + extras.noteClass(gift.note);
     $("card-note").hidden = !gift.note;
     $("card-from").textContent = "From " + gift.giverName;
     $("card-code").textContent = gift.code || "";
@@ -75,6 +74,8 @@
     renderFront();
     $("back-link").href = "/gift/manage/#" + token;
     show("ready");
+    extras.fitNote($("card-note"));
+    if (document.fonts) document.fonts.ready.then(function () { extras.fitNote($("card-note")); });
   }
 
   $("card-children").addEventListener("input", function () {

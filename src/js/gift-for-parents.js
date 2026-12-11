@@ -34,8 +34,8 @@
     $("out-title").textContent = card.titleFor(children);
     $("out-to").textContent = "For " + (value("pv-parents") || SAMPLE.parents);
     $("out-note").textContent = value("pv-note") || SAMPLE.note;
-    $("out-note").className = "gx-card-note " + card.noteClass(value("pv-note"));
     $("out-from").textContent = "From " + (value("pv-giver") || SAMPLE.giver);
+    card.fitNote($("out-note"));
     if (photo) {
       $("out-photo").src = photo;
       $("out-photo").alt = "Your photo on the front of the card";
@@ -81,6 +81,7 @@
   });
   showSide(true); // the note side comes first, even when the browser restores the old state
   render();
+  if (document.fonts) document.fonts.ready.then(function () { card.fitNote($("out-note")); });
   $("preview-form").addEventListener("submit", function (event) {
     event.preventDefault();
     $("pv-continue").click();
