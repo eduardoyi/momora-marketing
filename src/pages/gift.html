@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD}}
+</head>
+<body class="gift">
+{{GTM_BODY}}
+{{HEADER}}
+
+<main class="gift-wrap">
+  <h1>Give a parent a year of Momora.</h1>
+  <p class="lede">A private family journal for their child's photos, stories and drawings, with illustrations of the family. A year of Momora Plus is a gift they will use every week. Choose the gift, then choose how it gets to them.</p>
+
+  <p id="cancel-notice" class="notice" role="status" hidden>Your payment was cancelled. Your gift details are still here, so you can pick up where you left off.</p>
+
+  <form id="gift-form">
+    <fieldset class="step">
+      <legend><span class="step-num">1</span> Choose the gift</legend>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="product" id="product-year" value="year" checked>
+          <span class="choice-body">
+            <span class="choice-title">A year of Momora Plus</span>
+            <span class="choice-price">$59.99</span>
+            <span class="choice-text">Unlimited memories, family illustrations and sharing for 365 days.</span>
+          </span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="product" id="product-year_book" value="year_book">
+          <span class="choice-body">
+            <span class="choice-title">A year of Momora Plus + a printed memory book</span>
+            <span class="choice-price">$119 <span class="tag">Save $40</span></span>
+            <span class="choice-text">They order the book in the app once they have a year of memories. Shipping for the book is paid when they order it.</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="step">
+      <legend><span class="step-num">2</span> Choose how it gets to them</legend>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="delivery" id="delivery-email" value="email" checked>
+          <span class="choice-body">
+            <span class="choice-title">We'll email it to them</span>
+            <span class="choice-text">Pick a day, like the due date or the baby shower, and we'll send them your note and a link to start their journal.</span>
+          </span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="delivery" id="delivery-self" value="self">
+          <span class="choice-body">
+            <span class="choice-title">I'll give it myself</span>
+            <span class="choice-text">You get a card to print or a link to share, ready to slip into a shower gift. We won't contact them.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label for="recipient-name">Their name</label>
+          <input id="recipient-name" maxlength="80" autocomplete="off" required>
+          <span id="recipient-hint" class="hint">We use it in the email to them.</span>
+        </div>
+        <div id="email-fields" class="fields-inner">
+          <div class="field">
+            <label for="recipient-email">Their email</label>
+            <input id="recipient-email" type="email" maxlength="254" autocomplete="off" required placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="deliver-date">Delivery date</label>
+            <input id="deliver-date" type="date" required>
+            <span class="hint">We send it at 9:00 in the morning, your time.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="giver-name">Your name</label>
+          <input id="giver-name" maxlength="80" autocomplete="name" required>
+          <span class="hint">They will see who the gift is from.</span>
+        </div>
+        <div class="field">
+          <label for="note">Your note</label>
+          <textarea id="note" rows="5" maxlength="600" placeholder="Congratulations. I can't wait to see your family's first year."></textarea>
+          <span id="note-count" class="hint counter" aria-live="polite">0 / 600</span>
+        </div>
+      </div>
+    </fieldset>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <button id="submit" type="submit" class="gift-btn">Continue to payment</button>
+    <p class="fine">You pay securely with Stripe. We email you a link to manage the gift.</p>
+  </form>
+
+  <section class="gift-faq" aria-labelledby="gift-faq-title">
+    <h2 id="gift-faq-title">Good to know</h2>
+    <details>
+      <summary>When does the year start?</summary>
+      <p>When they claim the gift, not when you buy it. A gift bought for a due date in the spring starts in the spring.</p>
+    </details>
+    <details>
+      <summary>What if they already use Momora?</summary>
+      <p>The gift year starts when their current subscription period ends. They should turn off auto-renew in their App Store or Google Play settings so they are not charged twice. The claim page reminds them.</p>
+    </details>
+    <details>
+      <summary>Can I get a refund?</summary>
+      <p>Yes. You get a full refund any time before the gift is claimed. Email <a href="mailto:hello@usemomora.com">hello@usemomora.com</a>.</p>
+    </details>
+    <details>
+      <summary>Does the gift expire?</summary>
+      <p>No. An unclaimed gift never expires.</p>
+    </details>
+  </section>
+</main>
+
+{{FOOTER}}
+
+{{EXTRA_SCRIPTS}}
+</body>
+</html>

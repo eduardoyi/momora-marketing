@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Your Momora gift</title>
+  <link rel="icon" type="image/png" href="/assets/images/brand/momora-favicon.png">
+  <link rel="stylesheet" href="/css/redesign.css">
+  <link rel="stylesheet" href="/css/gift-fonts.css">
+  <link rel="stylesheet" href="/css/gift.css">
+  {{EXTRA_HEAD}}
+</head>
+<body class="gift gift-private ">
+  <header class="header"><div class="container no-print">
+    <a class="logo" href="/" aria-label="Momora home"><span class="brand-name">Momora</span><span class="brand-dot" aria-hidden="true"></span></a>
+  </div></header>
+  <main class="gift-wrap narrow">
+    <section id="loading">
+      <h1 id="loading-title">Loading your gift…</h1>
+      <p id="loading-detail">One moment.</p>
+    </section>
+
+    <section id="gift" hidden>
+      <h1 id="gift-title"></h1>
+      <p id="gift-detail"></p>
+
+      <dl id="facts" class="facts" hidden>
+        <div><dt>Their email</dt><dd id="fact-email"></dd></div>
+        <div><dt id="fact-date-label">Sending on</dt><dd id="fact-date"></dd></div>
+      </dl>
+
+      <form id="delivery-form" hidden>
+        <div class="field">
+          <label for="edit-email">Their email</label>
+          <input id="edit-email" type="email" maxlength="254" autocomplete="off" required>
+        </div>
+        <div id="edit-date-field" class="field">
+          <label for="edit-date">Delivery date</label>
+          <input id="edit-date" type="date" required>
+        </div>
+        <button id="edit-submit" type="submit" class="gift-btn">Save changes</button>
+      </form>
+
+      <div id="give-box" hidden>
+        <a id="card-link" class="gift-btn" href="#">Print the gift card</a>
+        <label for="claim-url" class="box-label">Or share this link</label>
+        <div class="copy-row">
+          <input id="claim-url" readonly>
+          <button id="copy-link" type="button" class="gift-btn secondary">Copy link</button>
+        </div>
+        <p class="box-label">Gift code</p>
+        <p id="gift-code" class="code"></p>
+        <p class="warn">Anyone with the link or the code can claim this gift. Share it only with the person it is for.</p>
+      </div>
+
+      <p id="emailed" class="fine" hidden>We also emailed you this page's link.</p>
+      <p id="start-over" class="fine" hidden><a href="/gift/">Give a gift</a></p>
+    </section>
+
+    <section id="problem" hidden>
+      <h1 id="problem-title"></h1>
+      <p id="problem-detail"></p>
+    </section>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <noscript>Turn on JavaScript to see your gift.</noscript>
+  </main>
+  <script src="/js/gift-common.js"></script>
+  <script src="/js/gift-manage-script.js"></script>
+</body>
+</html>

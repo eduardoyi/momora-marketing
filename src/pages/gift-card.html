@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Your Momora gift card</title>
+  <link rel="icon" type="image/png" href="/assets/images/brand/momora-favicon.png">
+  <link rel="stylesheet" href="/css/redesign.css">
+  <link rel="stylesheet" href="/css/gift-fonts.css">
+  <link rel="stylesheet" href="/css/gift.css">
+  {{EXTRA_HEAD}}
+</head>
+<body class="gift gift-private gift-card-page">
+  <header class="header"><div class="container no-print">
+    <a class="logo" href="/" aria-label="Momora home"><span class="brand-name">Momora</span><span class="brand-dot" aria-hidden="true"></span></a>
+  </div></header>
+  <main class="gift-wrap">
+    <section id="loading" class="no-print">
+      <h1>Loading your gift card…</h1>
+    </section>
+
+    <section id="problem" class="no-print narrow" hidden>
+      <h1 id="problem-title"></h1>
+      <p id="problem-detail"></p>
+      <p><a id="manage-link" href="/gift/manage/">Back to your gift</a></p>
+    </section>
+
+    <section id="ready" hidden>
+      <div class="print-actions no-print">
+        <h1>Your gift card is ready.</h1>
+        <p>Print it on letter paper and cut along the corner marks. The card is 5 by 7 inches.</p>
+        <button id="print" type="button" class="gift-btn">Print this card</button>
+        <p class="fine">Choose "Save as PDF" in the print dialog to keep a copy.</p>
+        <p class="warn">Anyone with this card can claim the gift. Keep it private until you give it.</p>
+        <p><a id="back-link" href="/gift/manage/">Back to your gift</a></p>
+      </div>
+
+      <div class="print-sheet">
+        <div class="card-frame">
+          <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+          <article class="gift-card">
+            <p class="card-brand"><span class="brand-name">Momora</span><span class="brand-dot" aria-hidden="true"></span></p>
+            <h2 id="card-to"></h2>
+            <p class="card-product">A year of Momora Plus<span id="card-book" hidden> and a printed memory book</span></p>
+            <p id="card-note" class="card-note"></p>
+            <p id="card-from" class="card-from"></p>
+            <div class="card-claim">
+              <div id="card-qr" class="card-qr"></div>
+              <p id="card-code" class="card-code"></p>
+              <p class="card-line">Scan to start your family journal. Your year starts when you claim it.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <noscript>Turn on JavaScript to see your gift card.</noscript>
+  </main>
+  <script src="/js/vendor/qrcode.js"></script>
+  <script src="/js/gift-common.js"></script>
+  <script src="/js/gift-card-script.js"></script>
+</body>
+</html>

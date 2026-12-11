@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Claim your Momora gift</title>
+  <link rel="icon" type="image/png" href="/assets/images/brand/momora-favicon.png">
+  <link rel="stylesheet" href="/css/redesign.css">
+  <link rel="stylesheet" href="/css/gift-fonts.css">
+  <link rel="stylesheet" href="/css/gift.css">
+  {{EXTRA_HEAD}}
+</head>
+<body class="gift gift-private ">
+  <header class="header"><div class="container no-print">
+    <a class="logo" href="/" aria-label="Momora home"><span class="brand-name">Momora</span><span class="brand-dot" aria-hidden="true"></span></a>
+  </div></header>
+  <main class="gift-wrap narrow">
+    <section id="enter" hidden>
+      <h1>Enter your gift code.</h1>
+      <p>You can find it on your gift card or in the email you were sent.</p>
+      <form id="enter-form">
+        <label for="gift-code">Gift code</label>
+        <input id="gift-code" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="XXXX-XXXX-XXXX-XXXX">
+        <button id="enter-submit" type="submit" class="gift-btn">Find my gift</button>
+      </form>
+    </section>
+
+    <section id="intro" hidden>
+      <h1 id="gift-title"></h1>
+      <blockquote id="gift-note" class="note" hidden></blockquote>
+      <p>Your year starts when you claim it. Sign in with your email to claim your gift.</p>
+      <form id="email-form">
+        <label for="email">Your email</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <button id="email-submit" type="submit" class="gift-btn">Email me a code</button>
+      </form>
+    </section>
+
+    <section id="verify" hidden>
+      <h1>Check your email.</h1>
+      <p>Enter the code sent to <strong id="sent-email"></strong>.</p>
+      <form id="code-form">
+        <label for="code">6-digit code</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        <button id="code-submit" type="submit" class="gift-btn">Claim my gift</button>
+      </form>
+      <div class="actions"><button id="resend" type="button">Resend code</button><button id="change-email" type="button">Change email</button></div>
+    </section>
+
+    <section id="success" hidden>
+      <h1>Your gift is ready.</h1>
+      <p>Start your journal in Momora with <strong id="claimed-email"></strong>.</p>
+      <div class="badges">
+        <a href="https://apps.apple.com/us/app/usemomora/id6745403572"><img src="/assets/images/brand/badge-app-store.svg" alt="Download on the App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.memora.app"><img src="/assets/images/brand/badge-google-play.png" alt="Get it on Google Play"></a>
+      </div>
+      <p class="fine">Momora Plus through <strong id="end-date"></strong>.</p>
+      <p id="book-note" hidden>Your printed memory book is included: order it from the app's Memory Books screen when you're ready (you pay shipping only).</p>
+      <p id="store-note" hidden>You already subscribe to Momora, so your gift year starts <strong id="starts-date"></strong>, when your current period ends. To avoid being charged again, turn off auto-renew in your App Store or Google Play subscription settings.</p>
+    </section>
+
+    <section id="claimed" hidden>
+      <h1>This gift has already been claimed.</h1>
+      <p>Claimed it yourself? Open Momora with the same email.</p>
+    </section>
+
+    <section id="unavailable" hidden>
+      <h1>This code won't open a gift.</h1>
+      <p>Check the code on your card or email, then <a href="/gift/claim/">enter it again</a>.</p>
+    </section>
+
+    <section id="permanent" hidden>
+      <h1>You already have Momora Plus for good.</h1>
+      <p>We left this gift unclaimed. Let <strong id="permanent-giver"></strong> know so they can give it to someone else.</p>
+    </section>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <noscript>Turn on JavaScript to claim your gift.</noscript>
+  </main>
+  <script src="/js/gift-common.js"></script>
+  <script src="/js/gift-claim-script.js"></script>
+</body>
+</html>
