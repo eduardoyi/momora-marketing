@@ -74,21 +74,30 @@
 .code { font: 700 22px/1.3 var(--mono); letter-spacing: .08em; color: var(--ink); margin: 0; }
 
 /* Printable card */
+/* One printed sheet, 10 x 7 in: back on the left, front on the right. Folded with the printing outside, it's a 5 x 7 card. */
 .print-sheet { display: flex; justify-content: center; padding: 32px 0; }
-.card-frame { position: relative; width: min(5in, 100%); }
-.gift-card { container-type: inline-size; width: 100%; aspect-ratio: 5 / 7; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 7cqw 8cqw; background: #fffdf8; border: 1px solid var(--line); border-radius: 2cqw; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.card-frame { position: relative; width: min(10in, 100%); display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
+.gift-card { container-type: inline-size; width: 100%; min-width: 0; aspect-ratio: 5 / 7; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8%; background: #fffdf8; color: var(--ink); overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.gift-card--front { justify-content: center; background: #fdeaf1; }
 .gift-card p { margin: 0; color: var(--ink); }
-.card-brand { font-size: 6cqw; }
-.card-brand .brand-name { font-size: 7cqw; }
-.gift-card h2 { font: 500 8.5cqw/1.15 var(--display); margin: 5cqw 0 1cqw; overflow-wrap: anywhere; }
-.card-product { font: 700 3.6cqw/1.4 var(--body); color: var(--pink-dark) !important; }
-.card-note { margin-top: 4cqw !important; font: italic 400 4.4cqw/1.45 var(--display); white-space: pre-wrap; overflow-wrap: anywhere; }
+.card-photo { width: 100%; flex: 1; min-height: 0; }
+.card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 2cqw; }
+.card-title { font: 500 9cqw/1.1 var(--display) !important; letter-spacing: -.02em; padding: 6cqw 0 4cqw; overflow-wrap: anywhere; text-wrap: balance; }
+.card-photo[hidden] + .card-title { font-size: 15cqw !important; }
+.card-brand .brand-name { font-size: 5cqw; }
+.gift-card h2 { font: 500 8.5cqw/1.15 var(--display); margin: 2cqw 0 1cqw; overflow-wrap: anywhere; }
+.card-product { display: block; font-weight: 700; color: var(--pink-dark); }
+.card-note { margin-top: 4cqw !important; font: italic 400 5cqw/1.45 var(--display); white-space: pre-wrap; overflow-wrap: anywhere; }
+.card-note.is-long { font-size: 3.8cqw; }
+.card-note.is-longer { font-size: 3cqw; }
 .card-from { margin-top: 3cqw !important; font: 500 5cqw/1.2 var(--display); }
 .card-claim { margin-top: auto; display: grid; justify-items: center; gap: 1.5cqw; }
 .card-qr { width: 30cqw; height: 30cqw; }
 .card-qr svg { width: 100%; height: 100%; display: block; }
 .card-code { font: 700 3.6cqw/1.2 var(--mono) !important; letter-spacing: .08em; }
-.card-line { font: 400 2.8cqw/1.4 var(--body); max-width: 70cqw; }
+.card-line { font: 400 3.4cqw/1.4 var(--body); max-width: 84cqw; }
+.card-extras { margin-bottom: 20px; }
+.card-extras .link-btn { justify-self: start; padding: 4px 0; border: 0; background: none; color: var(--pink-dark); font: 600 14px/1.4 var(--body); text-decoration: underline; cursor: pointer; }
 .crop { display: none; }
 .print-actions { max-width: 560px; margin-inline: auto; }
 
@@ -97,16 +106,19 @@
 }
 
 @media print {
-  @page { size: letter portrait; margin: 0; }
+  @page { size: letter landscape; margin: 0; }
   html, body { background: white !important; margin: 0; }
   .gift-card-page .header, .no-print, .gift-card-page noscript { display: none !important; }
   .gift-card-page .gift-wrap { padding: 0; max-width: none; }
-  .gift-card-page .print-sheet { width: 8.5in; height: 10.95in; padding: 0; align-items: center; }
-  .gift-card-page .card-frame { width: 5in; height: 7in; }
-  .gift-card-page .gift-card { width: 5in; height: 7in; border: 0; border-radius: 0; }
+  .gift-card-page .print-sheet { width: 11in; height: 8.45in; padding: 0; align-items: center; }
+  .gift-card-page .card-frame { width: 10in; height: 7in; border: 0; }
+  .gift-card-page .gift-card { width: 5in; height: 7in; }
   .crop { display: block; position: absolute; width: .2in; height: .2in; border: 0 solid #8a8178; }
   .crop.tl { top: -.28in; left: -.28in; border-right-width: 1px; border-bottom-width: 1px; }
   .crop.tr { top: -.28in; right: -.28in; border-left-width: 1px; border-bottom-width: 1px; }
   .crop.bl { bottom: -.28in; left: -.28in; border-right-width: 1px; border-top-width: 1px; }
+  .fold { display: block; position: absolute; left: 50%; height: .2in; border-left: 1px dashed #8a8178; }
+  .fold.top { top: -.28in; }
+  .fold.bottom { bottom: -.28in; }
   .crop.br { bottom: -.28in; right: -.28in; border-left-width: 1px; border-top-width: 1px; }
 }

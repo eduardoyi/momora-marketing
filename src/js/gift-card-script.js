@@ -43,6 +43,17 @@
     );
   }
 
+  // The front: a photo and the kids' names. Both live only in this browser tab.
+  var extras = window.MomoraGiftCard;
+  var front = extras.load();
+
+  function renderFront() {
+    $("card-photo-box").hidden = !front.photo;
+    $("card-photo-remove").hidden = !front.photo;
+    if (front.photo) $("card-photo").src = front.photo;
+    $("card-title").textContent = extras.titleFor(front.children);
+  }
+
   function render(gift) {
     if (gift.status !== "ready_to_give" || !gift.claimUrl) {
       return problem(
@@ -55,13 +66,37 @@
     $("card-to").textContent = "For " + gift.recipientName;
     $("card-book").hidden = gift.product !== "year_book";
     $("card-note").textContent = gift.note || "";
+    $("card-note").className = "card-note " + extras.noteClass(gift.note);
     $("card-note").hidden = !gift.note;
     $("card-from").textContent = "From " + gift.giverName;
     $("card-code").textContent = gift.code || "";
     $("card-qr").innerHTML = qrSvg(gift.claimUrl);
+    $("card-children").value = front.children;
+    renderFront();
     $("back-link").href = "/gift/manage/#" + token;
     show("ready");
   }
+
+  $("card-children").addEventListener("input", function () {
+    front.children = $("card-children").value.trim();
+    extras.save(front);
+    renderFront();
+  });
+  $("card-photo-input").addEventListener("change", function () {
+    var file = $("card-photo-input").files && $("card-photo-input").files[0];
+    extras.readPhoto(file).then(function (photo) {
+      if (!photo) return;
+      front.photo = photo;
+      extras.save(front);
+      renderFront();
+    });
+  });
+  $("card-photo-remove").addEventListener("click", function () {
+    front.photo = "";
+    $("card-photo-input").value = "";
+    extras.save(front);
+    renderFront();
+  });
 
   $("print").addEventListener("click", function () {
     window.print();

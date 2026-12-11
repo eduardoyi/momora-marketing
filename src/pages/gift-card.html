@@ -30,9 +30,21 @@
     <section id="ready" hidden>
       <div class="print-actions no-print">
         <h1>Your gift card is ready.</h1>
-        <p>Print it on letter paper and cut along the corner marks. The card is 5 by 7 inches.</p>
+        <p>Print it on one sheet of letter paper. Cut along the corner marks, then fold it in half at the center marks with the printing on the outside. You get a 5 by 7 inch card with a photo on the front and your note on the back.</p>
+        <div class="fields card-extras">
+          <div class="field">
+            <label for="card-photo-input">A photo for the front (optional)</label>
+            <input id="card-photo-input" type="file" accept="image/*">
+            <span class="hint">It stays on this device. We never upload it.</span>
+            <button id="card-photo-remove" type="button" class="link-btn" hidden>Remove the photo</button>
+          </div>
+          <div class="field">
+            <label for="card-children">The kids' names (optional)</label>
+            <input id="card-children" maxlength="60" autocomplete="off">
+          </div>
+        </div>
         <button id="print" type="button" class="gift-btn">Print this card</button>
-        <p class="fine">Choose "Save as PDF" in the print dialog to keep a copy.</p>
+        <p class="fine">Print at 100% size, in landscape. Choose "Save as PDF" in the print dialog to keep a copy.</p>
         <p class="warn">Anyone with this card can claim the gift. Keep it private until you give it.</p>
         <p><a id="back-link" href="/gift/manage/">Back to your gift</a></p>
       </div>
@@ -40,17 +52,21 @@
       <div class="print-sheet">
         <div class="card-frame">
           <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
-          <article class="gift-card">
-            <p class="card-brand"><span class="brand-name">Momora</span><span class="brand-dot" aria-hidden="true"></span></p>
+          <span class="fold top"></span><span class="fold bottom"></span>
+          <article class="gift-card gift-card--back">
             <h2 id="card-to"></h2>
-            <p class="card-product">A year of Momora Plus<span id="card-book" hidden> and a printed memory book</span></p>
             <p id="card-note" class="card-note"></p>
             <p id="card-from" class="card-from"></p>
             <div class="card-claim">
               <div id="card-qr" class="card-qr"></div>
               <p id="card-code" class="card-code"></p>
-              <p class="card-line">Scan to start your family journal. Your year starts when you claim it.</p>
+              <p class="card-line"><strong class="card-product">Your gift: a year of Momora<span id="card-book" hidden> and a printed memory book</span></strong> Scan to start your family journal. Your year starts when you claim it.</p>
             </div>
+          </article>
+          <article class="gift-card gift-card--front">
+            <div id="card-photo-box" class="card-photo" hidden><img id="card-photo" alt="The photo on the front of the card"></div>
+            <p id="card-title" class="card-title"></p>
+            <p class="card-brand"><span class="brand-name">Momora</span><span class="brand-dot" aria-hidden="true"></span></p>
           </article>
         </div>
       </div>
@@ -59,6 +75,7 @@
   </main>
   <script src="/js/vendor/qrcode.js"></script>
   <script src="/js/gift-common.js"></script>
+  <script src="/js/gift-card-extras.js"></script>
   <script src="/js/gift-card-script.js"></script>
 </body>
 </html>

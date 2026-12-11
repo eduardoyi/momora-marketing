@@ -182,7 +182,7 @@ const GIFT_PAGES = {
     'gift-manage': 'gift/manage',
     'gift-claim': 'gift/claim',
     'gift-card': 'gift/card',
-    'gift-christmas': 'gift/christmas'
+    'gift-for-parents': 'gift/for-parents'
 };
 
 // Copy static assets to dist
@@ -286,17 +286,17 @@ function copyStaticFiles() {
                         extraHead: buildSocialHead({ urlPath: '/gift/', title, description }) + '\n' + configScript,
                         extraScripts: '<script src="/js/gift-common.js"></script>\n    <script src="/js/gift-script.js"></script>'
                     };
-                } else if (filename === 'gift-christmas') {
-                    // Christmas campaign landing page; hands off to /gift/ (no API calls of its own).
-                    const title = 'A Christmas gift for parents: a year of Momora Plus';
-                    const description = 'For the parent with 20,000 photos and a blank baby book. Give a year of Momora Plus for $59.99. We email it on Christmas morning, or you print a card. They won\'t be charged.';
+                } else if (filename === 'gift-for-parents') {
+                    // Ad landing page for gift buyers; hands off to /gift/ (no API calls of its own).
+                    const title = 'A gift for new parents: the baby book that gets kept';
+                    const description = 'Give new parents a year of Momora, the private app that keeps their child\'s photos, voice, drawings and stories. From $59.99, or $119 with a printed memory book.';
                     options = {
                         title,
                         description,
                         activeFaq: '',
-                        extraCss: '<link rel="stylesheet" href="/css/gift-christmas.css">',
-                        extraHead: buildSocialHead({ urlPath: '/gift/christmas/', title, description }),
-                        extraScripts: '<script src="/js/gift-christmas.js"></script>'
+                        extraCss: '<link rel="stylesheet" href="/css/gift-for-parents.css">',
+                        extraHead: buildSocialHead({ urlPath: '/gift/for-parents/', title, description }),
+                        extraScripts: '<script src="/js/gift-card-extras.js"></script>\n    <script src="/js/gift-for-parents.js"></script>'
                     };
                 } else {
                     options = { extraHead: configScript };

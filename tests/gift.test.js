@@ -10,6 +10,7 @@ const SCRIPTS = {
   manage: read("src/js/gift-manage-script.js"),
   claim: read("src/js/gift-claim-script.js"),
   card: read("src/js/gift-card-script.js"),
+  extras: read("src/js/gift-card-extras.js"),
   qr: read("src/js/vendor/qrcode.js"),
 };
 
@@ -24,7 +25,7 @@ const flush = async () => {
 
 // A tiny DOM: elements are created on demand by id. Setting innerHTML is
 // recorded so tests can prove user text never goes through it.
-function env({ page, hash = "", search = "", responses = [], stored = null, prefill = null, extra = {} }) {
+function env({ page, hash = "", search = "", responses = [], stored = null, prefill = null, cardFront = null, extra = {} }) {
   const nodes = {};
   const calls = [];
   const htmlWrites = [];
@@ -54,8 +55,8 @@ function env({ page, hash = "", search = "", responses = [], stored = null, pref
       },
     });
   // store.value is the checkout form (momora-gift-form); store.prefill is a campaign page handoff.
-  const store = { value: stored, prefill };
-  const slot = (key) => (key === "momora-gift-prefill" ? "prefill" : "value");
+  const store = { value: stored, prefill, front: cardFront };
+  const slot = (key) => ({ "momora-gift-prefill": "prefill", "momora-gift-card": "front" })[key] || "value";
   const location = { hash, search, pathname: { purchase: "/gift/", manage: "/gift/manage/", claim: "/gift/claim/", card: "/gift/card/" }[page], href: "" };
   const context = {
     location,
@@ -97,7 +98,10 @@ function env({ page, hash = "", search = "", responses = [], stored = null, pref
   context.window.print = context.window.print.bind(context.window);
   vm.createContext(context);
   vm.runInContext(SCRIPTS.common, context);
-  if (page === "card") vm.runInContext(SCRIPTS.qr, context);
+  if (page === "card") {
+    vm.runInContext(SCRIPTS.qr, context);
+    vm.runInContext(SCRIPTS.extras, context);
+  }
   vm.runInContext(SCRIPTS[page], context);
   return {
     nodes: new Proxy(nodes, { get: (_, id) => node(id) }),
@@ -678,7 +682,7 @@ test("a campaign page prefill fills the form once and picks the product from the
     note: "Merry Christmas",
     "deliver-date": "2026-12-25",
   });
-  const s = env({ page: "purchase", search: "?from=christmas&product=year_book", prefill });
+  const s = env({ page: "purchase", search: "?from=parents&product=year_book", prefill });
   assert.equal(s.nodes["giver-name"].value, "Grandma Rosa");
   assert.equal(s.nodes["recipient-name"].value, "Sam and Alex");
   assert.equal(s.nodes["deliver-date"].value, "2026-12-25");
@@ -690,16 +694,66 @@ test("a campaign page prefill fills the form once and picks the product from the
   assert.equal(odd.nodes["product-year_book"].checked, false);
 });
 
-test("christmas page: Christmas Day is offered until it has passed", () => {
+test("the card front shows the names and photo from this tab, and never sends them", async () => {
+  const front = JSON.stringify({ children: "Maya and Theo", photo: "data:image/jpeg;base64,AAAA" });
+  const s = env({ page: "card", hash: "#" + TOKEN, cardFront: front, responses: [{ data: READY }] });
+  await flush();
+  assert.equal(s.nodes["card-title"].textContent, "The story of Maya and Theo");
+  assert.equal(s.nodes["card-photo"].src, "data:image/jpeg;base64,AAAA");
+  assert.equal(s.nodes["card-photo-box"].hidden, false);
+  assert.deepEqual(Object.keys(s.calls[0][1]), ["op", "manageToken"]);
+  s.nodes["card-photo-remove"].handlers.click();
+  s.nodes["card-children"].value = "";
+  s.nodes["card-children"].handlers.input();
+  assert.equal(s.nodes["card-title"].textContent, "The story of your family");
+  assert.equal(s.nodes["card-photo-box"].hidden, true);
+  assert.equal(s.store.front, null);
+  // Anything that isn't a JPEG data URL made here is ignored.
+  const odd = env({ page: "card", hash: "#" + TOKEN, cardFront: '{"photo":"https://evil.test/x.jpg"}', responses: [{ data: READY }] });
+  await flush();
+  assert.equal(odd.nodes["card-photo-box"].hidden, true);
+});
+
+function landing() {
   const nodes = {};
+  const store = {};
+  const node = (id) =>
+    (nodes[id] ||= { id, value: "", handlers: {}, addEventListener(t, f) { this.handlers[t] = f; }, getAttribute: () => null });
   const context = {
-    document: { getElementById: (id) => nodes[id] || null, querySelectorAll: () => [] },
     window: {},
-    sessionStorage: { setItem() {} },
+    document: { getElementById: node, querySelectorAll: () => [node("pv-continue"), node("cta")] },
+    sessionStorage: {
+      getItem: (key) => store[key] || null,
+      setItem: (key, value) => (store[key] = value),
+      removeItem: (key) => delete store[key],
+    },
   };
-  vm.runInNewContext(read("src/js/gift-christmas.js"), context);
-  const { christmasDate } = context.window.MomoraGiftChristmas;
-  assert.equal(christmasDate(new Date(2026, 11, 11, 20)), "2026-12-25");
-  assert.equal(christmasDate(new Date(2026, 11, 25, 8)), "2026-12-25");
-  assert.equal(christmasDate(new Date(2026, 11, 26, 8)), "");
+  vm.createContext(context);
+  vm.runInContext(SCRIPTS.extras, context);
+  vm.runInContext(read("src/js/gift-for-parents.js"), context);
+  return { node, store, api: context.window.MomoraGiftForParents };
+}
+
+test("landing page: the card preview hands off names, note and a printed card", () => {
+  const { node, store } = landing();
+  node("cta").handlers.click();
+  assert.deepEqual(JSON.parse(store["momora-gift-prefill"]), {}); // untouched: checkout keeps its defaults
+  node("pv-parents").value = "Sam and Alex";
+  node("pv-parents").handlers.input();
+  assert.equal(node("out-to").textContent, "For Sam and Alex");
+  assert.equal(node("out-title").textContent, "The story of your family"); // no sample child on a real card
+  assert.equal(node("flip").checked, true);
+  node("pv-children").value = "Maya and Theo";
+  node("pv-children").handlers.input();
+  assert.equal(node("flip").checked, false);
+  node("pv-continue").handlers.click();
+  assert.deepEqual(JSON.parse(store["momora-gift-prefill"]), { delivery: "self", "recipient-name": "Sam and Alex" });
+  assert.equal(JSON.parse(store["momora-gift-card"]).children, "Maya and Theo");
+});
+
+test("landing page: the holiday banner only shows in season", () => {
+  const { isHolidaySeason } = landing().api;
+  assert.equal(isHolidaySeason(new Date(2026, 11, 11)), true);
+  assert.equal(isHolidaySeason(new Date(2026, 10, 14)), false);
+  assert.equal(isHolidaySeason(new Date(2027, 0, 1)), false);
 });

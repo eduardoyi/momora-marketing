@@ -3,7 +3,7 @@
 
   var G = window.MomoraGift;
   var STORE_KEY = "momora-gift-form";
-  // Details typed on a campaign page (e.g. /gift/christmas/), read once on arrival.
+  // Details typed on a campaign page (e.g. /gift/for-parents/), read once on arrival.
   var PREFILL_KEY = "momora-gift-prefill";
   var EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   var TEXT_FIELDS = ["giver-name", "recipient-name", "recipient-email", "deliver-date", "note"];
