@@ -174,6 +174,16 @@ function copyDirectory(src, dest) {
     }
 }
 
+// Gift Momora pages: source file name -> output directory. `gift` is public
+// and indexable; the other three are private (noindex, no analytics) and carry
+// their own head and scripts.
+const GIFT_PAGES = {
+    'gift': 'gift',
+    'gift-manage': 'gift/manage',
+    'gift-claim': 'gift/claim',
+    'gift-card': 'gift/card'
+};
+
 // Copy static assets to dist
 function copyStaticFiles() {
     // Ensure dist directory exists
@@ -260,6 +270,24 @@ function copyStaticFiles() {
             } else if (filename === 'pass') {
                 const config = JSON.stringify({ url: process.env.MOMORA_SUPABASE_URL || '', anonKey: process.env.MOMORA_SUPABASE_ANON_KEY || '' }).replace(/</g, '\\u003c');
                 options = { extraHead: '<script>window.MOMORA_PASS_CONFIG=' + config + ';</script>', extraScripts: '<script src="/js/pass-script.js"></script>' };
+            } else if (GIFT_PAGES[filename]) {
+                // Gift pages share one public client config (same values as the pass page).
+                const config = JSON.stringify({ url: process.env.MOMORA_SUPABASE_URL || '', anonKey: process.env.MOMORA_SUPABASE_ANON_KEY || '' }).replace(/</g, '\\u003c');
+                const configScript = '<script>window.MOMORA_GIFT_CONFIG=' + config + ';</script>';
+                if (filename === 'gift') {
+                    const title = 'Gift Momora: a year of Momora Plus';
+                    const description = 'Give a parent a year of Momora Plus, with an optional printed memory book. We email it on the day you choose, or you give it yourself with a printable card.';
+                    options = {
+                        title,
+                        description,
+                        activeFaq: '',
+                        extraCss: '<link rel="stylesheet" href="/css/gift.css">',
+                        extraHead: buildSocialHead({ urlPath: '/gift/', title, description }) + '\n' + configScript,
+                        extraScripts: '<script src="/js/gift-common.js"></script>\n    <script src="/js/gift-script.js"></script>'
+                    };
+                } else {
+                    options = { extraHead: configScript };
+                }
             } else if (filename === 'invite') {
                 options = {
                     title: 'Join your family on Momora',
@@ -275,7 +303,11 @@ function copyStaticFiles() {
             
             // Determine output path
             let outputPath;
-            if (filename === 'pass') {
+            if (GIFT_PAGES[filename]) {
+                const giftDir = path.join(OUTPUT_DIR, GIFT_PAGES[filename]);
+                fs.mkdirSync(giftDir, { recursive: true });
+                outputPath = path.join(giftDir, 'index.html');
+            } else if (filename === 'pass') {
                 const passDir = path.join(OUTPUT_DIR, 'pass');
                 fs.mkdirSync(passDir, { recursive: true });
                 outputPath = path.join(passDir, 'index.html');
@@ -525,6 +557,7 @@ function buildSitemap(posts, featurePages = []) {
     const pages = [
         { loc: '/', lastmod: gitLastModified('src/pages/index.html') },
         ...featurePages,
+        { loc: '/gift/', lastmod: gitLastModified('src/pages/gift.html') },
         { loc: '/faq/', lastmod: gitLastModified('src/pages/faq.html') },
         { loc: '/delete-account/', lastmod: gitLastModified('src/pages/delete-account.html') }
     ];

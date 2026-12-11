@@ -1,0 +1,112 @@
+/* Gift Momora: purchase, manage, claim and printable card pages. */
+.gift * { box-sizing: border-box; }
+.gift [hidden], .gift .message:empty { display: none !important; }
+.gift-wrap { max-width: 760px; margin-inline: auto; padding: clamp(32px, 6vw, 72px) 24px; }
+.gift-wrap.narrow, .gift-wrap .narrow { max-width: 560px; }
+.gift h1 { font: 500 clamp(36px, 5vw, 56px)/1.05 var(--display); letter-spacing: -.03em; margin: 0 0 8px; text-wrap: balance; }
+.gift h2 { font: 500 clamp(26px, 3vw, 34px)/1.15 var(--display); letter-spacing: -.02em; margin: 0 0 12px; }
+.gift p { color: var(--muted); line-height: 1.6; margin: 14px 0; overflow-wrap: anywhere; }
+.gift .lede { font-size: 18px; }
+.gift .fine, .gift .hint { font-size: 13px; }
+.gift .hint { display: block; color: var(--quiet); margin-top: 4px; }
+.gift .counter { text-align: right; }
+.gift :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+.gift .notice { background: var(--yellow); color: var(--ink); border-radius: 12px; padding: 12px 16px; font-weight: 600; }
+.gift .message { color: var(--ink); font-weight: 600; }
+.gift .warn { background: #fff3e0; color: var(--ink); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+
+/* Steps and either/or choice cards */
+.gift fieldset { border: 0; padding: 0; margin: 40px 0 0; min-width: 0; }
+.gift legend { font: 500 clamp(24px, 3vw, 30px)/1.2 var(--display); padding: 0; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.step-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--pink); color: white; font: 700 15px var(--body); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.choice { position: relative; display: block; cursor: pointer; font-weight: 400; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice-body { display: grid; gap: 6px; height: 100%; padding: 20px; background: white; border: 2px solid var(--line); border-radius: 16px; transition: border-color .15s, box-shadow .15s; }
+.choice:hover .choice-body { border-color: #d9d0e8; }
+.choice input:checked + .choice-body { border-color: var(--pink); box-shadow: 0 0 0 3px #d63e7826; background: #fff9fb; }
+.choice input:focus-visible + .choice-body { outline: 3px solid var(--pink); outline-offset: 3px; }
+.choice-title { font: 700 17px/1.3 var(--body); color: var(--ink); }
+.choice-price { font: 500 28px/1.1 var(--display); color: var(--ink); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.choice-text { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.tag { font: 700 12px/1 var(--body); background: var(--green); color: #1f5a37; border-radius: 999px; padding: 5px 9px; }
+
+/* Fields */
+.fields, .fields-inner { display: grid; gap: 18px; margin-top: 24px; }
+.fields-inner { margin-top: 0; }
+.gift .field { display: block; }
+.gift label { font: 700 14px/1.5 var(--body); color: var(--ink); }
+.gift input:not([type=radio]), .gift textarea { display: block; width: 100%; margin-top: 6px; border: 1px solid #ada4a0; border-radius: 12px; min-height: 46px; padding: 10px 14px; font: 400 16px/1.5 var(--body); background: white; color: var(--ink); }
+.gift textarea { resize: vertical; }
+.gift form { display: grid; gap: 8px; }
+#gift-form, #delivery-form, .gift-private form { margin-top: 24px; }
+
+/* Buttons */
+.gift-btn, .gift button[type=submit] { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 0; border-radius: 12px; background: var(--pink-dark); color: white; font: 700 16px/1.2 var(--body); cursor: pointer; text-align: center; }
+.gift-btn:hover { background: #97244f; color: white; }
+.gift-btn.secondary { background: transparent; color: var(--pink-dark); border: 2px solid var(--pink-dark); }
+.gift-btn.secondary:hover { background: #fff0f5; color: var(--pink-dark); }
+.gift button:disabled { opacity: .65; cursor: default; }
+#gift-form .gift-btn { width: 100%; margin-top: 16px; }
+.actions, .badges { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+.actions button { color: var(--pink-dark); border: 0; background: transparent; padding: 0; font: 700 14px var(--body); cursor: pointer; }
+.badges img { width: auto; height: 40px; }
+
+/* Faq */
+.gift-faq { margin-top: 64px; }
+.gift-faq details { border-top: 1px solid var(--line); padding: 14px 0; }
+.gift-faq details:last-child { border-bottom: 1px solid var(--line); }
+.gift-faq summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+.gift-faq details p { margin: 10px 0 0; }
+
+/* Manage + claim */
+.note { margin: 24px 0; padding: 18px 22px; background: #fff9fb; border-left: 4px solid var(--pink); border-radius: 0 12px 12px 0; font: italic 400 20px/1.5 var(--display); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.facts { margin: 24px 0; display: grid; gap: 12px; }
+.facts div { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.facts dt { font-size: 13px; color: var(--quiet); font-weight: 700; }
+.facts dd { margin: 2px 0 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+#give-box { margin-top: 28px; display: grid; gap: 8px; }
+#give-box .gift-btn:first-child { font-size: 18px; min-height: 56px; }
+.box-label { font: 700 14px var(--body); color: var(--ink); margin: 16px 0 0; }
+.copy-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.copy-row input { flex: 1 1 220px; margin: 0; }
+.code { font: 700 22px/1.3 var(--mono); letter-spacing: .08em; color: var(--ink); margin: 0; }
+
+/* Printable card */
+.print-sheet { display: flex; justify-content: center; padding: 32px 0; }
+.card-frame { position: relative; width: min(5in, 100%); }
+.gift-card { container-type: inline-size; width: 100%; aspect-ratio: 5 / 7; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 7cqw 8cqw; background: #fffdf8; border: 1px solid var(--line); border-radius: 2cqw; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.gift-card p { margin: 0; color: var(--ink); }
+.card-brand { font-size: 6cqw; }
+.card-brand .brand-name { font-size: 7cqw; }
+.gift-card h2 { font: 500 8.5cqw/1.15 var(--display); margin: 5cqw 0 1cqw; overflow-wrap: anywhere; }
+.card-product { font: 700 3.6cqw/1.4 var(--body); color: var(--pink-dark) !important; }
+.card-note { margin-top: 4cqw !important; font: italic 400 4.4cqw/1.45 var(--display); white-space: pre-wrap; overflow-wrap: anywhere; }
+.card-from { margin-top: 3cqw !important; font: 500 5cqw/1.2 var(--display); }
+.card-claim { margin-top: auto; display: grid; justify-items: center; gap: 1.5cqw; }
+.card-qr { width: 30cqw; height: 30cqw; }
+.card-qr svg { width: 100%; height: 100%; display: block; }
+.card-code { font: 700 3.6cqw/1.2 var(--mono) !important; letter-spacing: .08em; }
+.card-line { font: 400 2.8cqw/1.4 var(--body); max-width: 70cqw; }
+.crop { display: none; }
+.print-actions { max-width: 560px; margin-inline: auto; }
+
+@media (max-width: 680px) {
+  .choices { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: letter portrait; margin: 0; }
+  html, body { background: white !important; margin: 0; }
+  .gift-card-page .header, .no-print, .gift-card-page noscript { display: none !important; }
+  .gift-card-page .gift-wrap { padding: 0; max-width: none; }
+  .gift-card-page .print-sheet { width: 8.5in; height: 10.95in; padding: 0; align-items: center; }
+  .gift-card-page .card-frame { width: 5in; height: 7in; }
+  .gift-card-page .gift-card { width: 5in; height: 7in; border: 0; border-radius: 0; }
+  .crop { display: block; position: absolute; width: .2in; height: .2in; border: 0 solid #8a8178; }
+  .crop.tl { top: -.28in; left: -.28in; border-right-width: 1px; border-bottom-width: 1px; }
+  .crop.tr { top: -.28in; right: -.28in; border-left-width: 1px; border-bottom-width: 1px; }
+  .crop.bl { bottom: -.28in; left: -.28in; border-right-width: 1px; border-top-width: 1px; }
+  .crop.br { bottom: -.28in; right: -.28in; border-left-width: 1px; border-top-width: 1px; }
+}
