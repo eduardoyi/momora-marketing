@@ -29,6 +29,12 @@ Same as the friends pass: `npm run build` reads `MOMORA_SUPABASE_URL` and `MOMOR
 - The buy page may use site analytics, but never send names, emails or notes to it. The scripts do not push anything to `dataLayer`.
 - Names and notes are always inserted with `textContent`. The only `innerHTML` is the generated QR svg on the card page.
 
+## Campaign landing pages
+
+- `/gift/christmas/` (`src/pages/gift-christmas.html`, `src/css/gift-christmas.css`, `src/js/gift-christmas.js`) is the Christmas ad landing page. It makes no API calls. Its live preview of the card and a memory page runs in the browser; a picked photo is shown from a local object URL and never uploaded.
+- Every CTA hands off to `/gift/?from=christmas[&product=year|year_book]` and writes the typed details (their names, your name, note, Christmas Day as the delivery date) to `sessionStorage["momora-gift-prefill"]`. `gift-script.js` reads that key once on a normal visit, then deletes it. `?product=` picks the product.
+- A new campaign or language version: copy the page, add it to `GIFT_PAGES` and the options branch in `build.js`, and reuse the same prefill key. Keep the prices, the refund terms and the book shipping countries in step with `/gift/`.
+
 ## Extending
 
 Add a new status by extending `describe()` in `gift-manage-script.js` and a test in `tests/gift.test.js`. Run `node --test tests/*.test.js` and `npm run build`. The flows have not been tested against live Stripe, Auth or the database.

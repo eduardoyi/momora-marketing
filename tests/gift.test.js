@@ -24,7 +24,7 @@ const flush = async () => {
 
 // A tiny DOM: elements are created on demand by id. Setting innerHTML is
 // recorded so tests can prove user text never goes through it.
-function env({ page, hash = "", search = "", responses = [], stored = null, extra = {} }) {
+function env({ page, hash = "", search = "", responses = [], stored = null, prefill = null, extra = {} }) {
   const nodes = {};
   const calls = [];
   const htmlWrites = [];
@@ -53,7 +53,9 @@ function env({ page, hash = "", search = "", responses = [], stored = null, extr
         return this._html || "";
       },
     });
-  const store = { value: stored };
+  // store.value is the checkout form (momora-gift-form); store.prefill is a campaign page handoff.
+  const store = { value: stored, prefill };
+  const slot = (key) => (key === "momora-gift-prefill" ? "prefill" : "value");
   const location = { hash, search, pathname: { purchase: "/gift/", manage: "/gift/manage/", claim: "/gift/claim/", card: "/gift/card/" }[page], href: "" };
   const context = {
     location,
@@ -70,9 +72,9 @@ function env({ page, hash = "", search = "", responses = [], stored = null, extr
     },
     document: { getElementById: node },
     sessionStorage: {
-      getItem: () => store.value,
-      setItem: (_, value) => (store.value = value),
-      removeItem: () => (store.value = null),
+      getItem: (key) => store[slot(key)],
+      setItem: (key, value) => (store[slot(key)] = value),
+      removeItem: (key) => (store[slot(key)] = null),
     },
     navigator: { clipboard: { writeText: async (text) => calls.push(["copy", text]) } },
     fetch: async (url, opts) => {
@@ -666,4 +668,38 @@ test("private pages are noindex, no-referrer, and carry no analytics", () => {
     assert.equal(/googletagmanager|{{HEAD}}|{{GTM_BODY}}/.test(html), false);
   }
   assert.match(read("src/pages/gift.html"), /{{HEAD}}/);
+});
+
+test("a campaign page prefill fills the form once and picks the product from the link", () => {
+  const prefill = JSON.stringify({
+    delivery: "email",
+    "giver-name": "Grandma Rosa",
+    "recipient-name": "Sam and Alex",
+    note: "Merry Christmas",
+    "deliver-date": "2026-12-25",
+  });
+  const s = env({ page: "purchase", search: "?from=christmas&product=year_book", prefill });
+  assert.equal(s.nodes["giver-name"].value, "Grandma Rosa");
+  assert.equal(s.nodes["recipient-name"].value, "Sam and Alex");
+  assert.equal(s.nodes["deliver-date"].value, "2026-12-25");
+  assert.equal(s.nodes["product-year_book"].checked, true);
+  assert.equal(s.nodes["delivery-email"].checked, true);
+  assert.equal(s.store.prefill, null);
+  // An unknown product in the link is ignored.
+  const odd = env({ page: "purchase", search: "?product=lifetime" });
+  assert.equal(odd.nodes["product-year_book"].checked, false);
+});
+
+test("christmas page: Christmas Day is offered until it has passed", () => {
+  const nodes = {};
+  const context = {
+    document: { getElementById: (id) => nodes[id] || null, querySelectorAll: () => [] },
+    window: {},
+    sessionStorage: { setItem() {} },
+  };
+  vm.runInNewContext(read("src/js/gift-christmas.js"), context);
+  const { christmasDate } = context.window.MomoraGiftChristmas;
+  assert.equal(christmasDate(new Date(2026, 11, 11, 20)), "2026-12-25");
+  assert.equal(christmasDate(new Date(2026, 11, 25, 8)), "2026-12-25");
+  assert.equal(christmasDate(new Date(2026, 11, 26, 8)), "");
 });

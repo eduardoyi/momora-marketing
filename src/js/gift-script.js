@@ -3,6 +3,8 @@
 
   var G = window.MomoraGift;
   var STORE_KEY = "momora-gift-form";
+  // Details typed on a campaign page (e.g. /gift/christmas/), read once on arrival.
+  var PREFILL_KEY = "momora-gift-prefill";
   var EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   var TEXT_FIELDS = ["giver-name", "recipient-name", "recipient-email", "deliver-date", "note"];
   var busy = false;
@@ -44,9 +46,9 @@
     } catch (_) {}
   }
 
-  function restore() {
+  function restore(key) {
     try {
-      var data = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null");
+      var data = JSON.parse(sessionStorage.getItem(key) || "null");
       if (!data) return;
       $("product-year_book").checked = data.product === "year_book";
       $("product-year").checked = data.product !== "year_book";
@@ -95,13 +97,25 @@
       cancelled = new URLSearchParams(location.search).get("checkout") === "cancelled";
     } catch (_) {}
     if (cancelled) {
-      restore();
+      restore(STORE_KEY);
       $("cancel-notice").hidden = false;
       history.replaceState(null, "", location.pathname);
     } else {
       try {
         sessionStorage.removeItem(STORE_KEY);
       } catch (_) {}
+      restore(PREFILL_KEY);
+      try {
+        sessionStorage.removeItem(PREFILL_KEY);
+      } catch (_) {}
+      var chosen = null;
+      try {
+        chosen = new URLSearchParams(location.search).get("product");
+      } catch (_) {}
+      if (chosen === "year" || chosen === "year_book") {
+        $("product-year_book").checked = chosen === "year_book";
+        $("product-year").checked = chosen !== "year_book";
+      }
     }
     refreshDelivery();
     refreshCount();

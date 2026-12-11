@@ -181,7 +181,8 @@ const GIFT_PAGES = {
     'gift': 'gift',
     'gift-manage': 'gift/manage',
     'gift-claim': 'gift/claim',
-    'gift-card': 'gift/card'
+    'gift-card': 'gift/card',
+    'gift-christmas': 'gift/christmas'
 };
 
 // Copy static assets to dist
@@ -284,6 +285,18 @@ function copyStaticFiles() {
                         extraCss: '<link rel="stylesheet" href="/css/gift.css">',
                         extraHead: buildSocialHead({ urlPath: '/gift/', title, description }) + '\n' + configScript,
                         extraScripts: '<script src="/js/gift-common.js"></script>\n    <script src="/js/gift-script.js"></script>'
+                    };
+                } else if (filename === 'gift-christmas') {
+                    // Christmas campaign landing page; hands off to /gift/ (no API calls of its own).
+                    const title = 'A Christmas gift for parents: a year of Momora Plus';
+                    const description = 'For the parent with 20,000 photos and a blank baby book. Give a year of Momora Plus for $59.99. We email it on Christmas morning, or you print a card. They won\'t be charged.';
+                    options = {
+                        title,
+                        description,
+                        activeFaq: '',
+                        extraCss: '<link rel="stylesheet" href="/css/gift-christmas.css">',
+                        extraHead: buildSocialHead({ urlPath: '/gift/christmas/', title, description }),
+                        extraScripts: '<script src="/js/gift-christmas.js"></script>'
                     };
                 } else {
                     options = { extraHead: configScript };
