@@ -101,33 +101,20 @@ The build system supports:
 
 ### Deployment
 
-#### GitHub Pages (Recommended)
+The live site (usemomora.com) is served by **Cloudflare Pages**, project
+`momora-marketing`, which builds from git:
 
-This site is configured for easy deployment to GitHub Pages:
+- Merging to `main` deploys production. Every other pushed branch gets a
+  preview at `<hash>.momora-marketing-2.pages.dev` (the PR shows it as a check).
+- Cloudflare runs `npm run build` with `MOMORA_SUPABASE_URL` and
+  `MOMORA_SUPABASE_ANON_KEY` set in the project's production environment.
+  These power the friends pass and gift pages. Preview builds don't have
+  them, so those pages show a retry error there; that's expected.
+- `_redirects` and `_headers` are Cloudflare Pages config.
+- `worker/` is a separate Cloudflare Worker (app.usemomora.com), deployed
+  with wrangler from that folder.
 
-1. **Initial Setup** (one-time):
-   - Go to https://github.com/eduardoyi/momora-marketing/settings/pages
-   - Under "Build and deployment":
-     - Set **Source** to "Deploy from a branch"
-     - Set **Branch** to `gh-pages`
-     - Set **Folder** to `/ (root)`
-   - Click **Save**
-
-2. **Deploy Updates**:
-   ```bash
-   npm run deploy
-   ```
-   
-   This single command will:
-   - Build your site from source files
-   - Deploy to the `gh-pages` branch
-   - Trigger GitHub Pages to update your live site
-   
-3. **Live Site**: https://eduardoyi.github.io/momora-marketing/
-
-#### Other Hosting Providers
-
-After building with `npm run build`, deploy the entire `dist/` directory to your hosting provider. It contains all the necessary HTML, CSS, JS, and assets.
+There is no manual deploy step. Don't publish `dist/` anywhere else.
 
 ## Repository
 
