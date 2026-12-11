@@ -288,8 +288,8 @@ function copyStaticFiles() {
                     };
                 } else if (filename === 'gift-for-parents') {
                     // Ad landing page for gift buyers; hands off to /gift/ (no API calls of its own).
-                    const title = 'A gift for new parents: the baby book that gets kept';
-                    const description = 'Give new parents a year of Momora, the private app that keeps their child\'s photos, voice, drawings and stories. From $59.99, or $119 with a printed memory book.';
+                    const title = 'A gift for new parents: a baby book that fills itself in';
+                    const description = 'Give new parents a year of Momora, the private app that turns the photos on their phone into a baby book, films and memories they can keep. From $59.99, or $119 with a printed memory book.';
                     options = {
                         title,
                         description,

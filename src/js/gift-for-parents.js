@@ -6,7 +6,7 @@
   var SAMPLE = {
     parents: "Sam and Alex",
     children: "Ari",
-    giver: "Grandma Rosa",
+    giver: "Nina",
     note: "For all the little things you're too busy to write down. I want to see every one of them.",
   };
   var card = window.MomoraGiftCard;
@@ -79,6 +79,8 @@
       showSide(false);
     });
   });
+  showSide(true); // the note side comes first, even when the browser restores the old state
+  render();
   $("preview-form").addEventListener("submit", function (event) {
     event.preventDefault();
     $("pv-continue").click();
