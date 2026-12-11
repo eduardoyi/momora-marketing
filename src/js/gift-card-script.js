@@ -43,12 +43,26 @@
     );
   }
 
+  // The front: a photo and the kids' names. Both live only in this browser tab.
+  var extras = window.MomoraGiftCard;
+  var front = extras.load();
+
+  function renderFront() {
+    $("card-photo-box").hidden = !front.photo;
+    $("card-photo-remove").hidden = !front.photo;
+    if (front.photo) $("card-photo").src = front.photo;
+    $("card-title").textContent = extras.titleFor(front.children);
+  }
+
   function render(gift) {
+    if (gift.status === "needs_setup") {
+      return problem("Your card needs a few details first.", "Open your gift to add the names and your note.");
+    }
     if (gift.status !== "ready_to_give" || !gift.claimUrl) {
       return problem(
         "This gift doesn't have a card to print.",
         gift.status === "scheduled" || gift.status === "sent"
-          ? "You chose to email this gift, so there is no card. Open your gift to see when it is sent."
+          ? "You chose to email this gift, so there is no card. Open your gift to switch to a card instead."
           : "A card is only available for a gift you give yourself that hasn't been claimed. Open your gift to see where it stands.",
       );
     }
@@ -59,9 +73,34 @@
     $("card-from").textContent = "From " + gift.giverName;
     $("card-code").textContent = gift.code || "";
     $("card-qr").innerHTML = qrSvg(gift.claimUrl);
+    $("card-children").value = front.children;
+    renderFront();
     $("back-link").href = "/gift/manage/#" + token;
     show("ready");
+    extras.fitNote($("card-note"));
+    if (document.fonts) document.fonts.ready.then(function () { extras.fitNote($("card-note")); });
   }
+
+  $("card-children").addEventListener("input", function () {
+    front.children = $("card-children").value.trim();
+    extras.save(front);
+    renderFront();
+  });
+  $("card-photo-input").addEventListener("change", function () {
+    var file = $("card-photo-input").files && $("card-photo-input").files[0];
+    extras.readPhoto(file).then(function (photo) {
+      if (!photo) return;
+      front.photo = photo;
+      extras.save(front);
+      renderFront();
+    });
+  });
+  $("card-photo-remove").addEventListener("click", function () {
+    front.photo = "";
+    $("card-photo-input").value = "";
+    extras.save(front);
+    renderFront();
+  });
 
   $("print").addEventListener("click", function () {
     window.print();
