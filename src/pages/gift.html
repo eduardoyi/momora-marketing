@@ -3,110 +3,314 @@
 <head>
 {{HEAD}}
 </head>
-<body class="gift">
+<body class="gx">
 {{GTM_BODY}}
 {{HEADER}}
 
-<main class="gift-wrap">
-  <h1>Give a parent a year of Momora.</h1>
-  <p class="lede">A private family journal for their child's photos, stories and drawings, with illustrations of the family. A year of Momora Plus is a gift they will use every week. Choose the gift, then choose how it gets to them.</p>
+<main id="top">
+  <a class="gx-banner" id="holiday-banner" href="#gift" hidden>
+    <span class="gx-banner-hand">still need a holiday gift?</span>
+    <span class="gx-banner-text">This one can be in their inbox today.</span>
+    <span class="gx-banner-btn">Choose their gift <span aria-hidden="true">→</span></span>
+  </a>
 
-  <p id="cancel-notice" class="notice" role="status" hidden>Your payment was cancelled. Your gift details are still here, so you can pick up where you left off.</p>
-
-  <form id="gift-form">
-    <fieldset class="step">
-      <legend><span class="step-num">1</span> Choose the gift</legend>
-      <div class="choices">
-        <label class="choice">
-          <input type="radio" name="product" id="product-year" value="year" checked>
-          <span class="choice-body">
-            <span class="choice-title">A year of Momora Plus</span>
-            <span class="choice-price">$59.99</span>
-            <span class="choice-text">Unlimited memories, family illustrations and sharing for 365 days.</span>
-          </span>
-        </label>
-        <label class="choice">
-          <input type="radio" name="product" id="product-year_book" value="year_book">
-          <span class="choice-body">
-            <span class="choice-title">A year of Momora Plus + a printed memory book</span>
-            <span class="choice-price">$119 <span class="tag">Save $40</span></span>
-            <span class="choice-text">They order the book in the app once they have a year of memories. Shipping for the book is paid when they order it.</span>
-          </span>
-        </label>
-      </div>
-    </fieldset>
-
-    <fieldset class="step">
-      <legend><span class="step-num">2</span> Choose how it gets to them</legend>
-      <div class="choices">
-        <label class="choice">
-          <input type="radio" name="delivery" id="delivery-email" value="email" checked>
-          <span class="choice-body">
-            <span class="choice-title">We'll email it to them</span>
-            <span class="choice-text">Pick a day, like the due date or the baby shower, and we'll send them your note and a link to start their journal.</span>
-          </span>
-        </label>
-        <label class="choice">
-          <input type="radio" name="delivery" id="delivery-self" value="self">
-          <span class="choice-body">
-            <span class="choice-title">I'll give it myself</span>
-            <span class="choice-text">You get a card to print or a link to share, ready to slip into a shower gift. We won't contact them.</span>
-          </span>
-        </label>
-      </div>
-
-      <div class="fields">
-        <div class="field">
-          <label for="recipient-name">Their name</label>
-          <input id="recipient-name" maxlength="80" autocomplete="off" required>
-          <span id="recipient-hint" class="hint">We use it in the email to them.</span>
-        </div>
-        <div id="email-fields" class="fields-inner">
-          <div class="field">
-            <label for="recipient-email">Their email</label>
-            <input id="recipient-email" type="email" maxlength="254" autocomplete="off" required placeholder="name@example.com">
-          </div>
-          <div class="field">
-            <label for="deliver-date">Delivery date</label>
-            <input id="deliver-date" type="date" required>
-            <span class="hint">We send it at 9:00 in the morning, your time.</span>
+  <section class="gx-hero">
+    <div class="gx-hero-copy">
+      <p class="gx-hand">for baby showers, birthdays and the holidays</p>
+      <h1 class="gx-h1">Give them a baby book <span>that fills itself in.</span></h1>
+      <p class="gx-lede">A year of Momora, the app that finds the moments worth keeping in the photos on their phone, drafts the words, and turns them into films. All they do is say yes to the ones they love. Add the printed book if you want to go big.</p>
+      <a class="gx-btn gx-btn--big" href="#gift">Give them memories for life <span aria-hidden="true">→</span></a>
+      <a class="gx-try" href="#how">or see how it works first</a>
+    </div>
+    <div class="gx-collage" role="img" aria-label="What Momora makes from a family's days: a timeline on their phone, framed drawings, voice recordings, illustrations, short films, height and weight, and a printed book">
+      <div class="gx-phone gx-c-phone">
+        <div class="gx-screen">
+          <p class="gx-kicker">Sunday, July 5</p>
+          <p class="gx-screen-title">Your moments.</p>
+          <div class="gx-mem">
+            <img src="/assets/images/home/photo-bubbles.webp" alt="" fetchpriority="high">
+            <p>Bubbles on the deck until it got dark. Nobody wanted to go in.</p>
           </div>
         </div>
-        <div class="field">
-          <label for="giver-name">Your name</label>
-          <input id="giver-name" maxlength="80" autocomplete="name" required>
-          <span class="hint">They will see who the gift is from.</span>
+      </div>
+      <div class="gx-piece gx-c-art"><span class="gx-frame" style="aspect-ratio:310/420"><svg class="frame-svg" viewBox="0 0 310 420" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M11 11 L12.5 5.5 L14 3.5 L15.5 2.1 L17 1.2 L18.5 0.6 L20 0.2 L21.5 0 L23 0 L24.5 0.3 L26 0.7 L27.5 1.4 L29 2.4 L30.5 3.9 L32 6.1 L33.5 8.3 L35 4.9 L36.5 3.1 L38 1.9 L39.5 1.1 L41 0.5 L42.5 0.1 L44 0 L45.5 0.1 L47 0.3 L48.5 0.8 L50 1.6 L51.5 2.7 L53 4.3 L54.5 6.9 L56 7.2 L57.5 4.4 L59 2.8 L60.5 1.7 L62 0.9 L63.5 0.4 L65 0.1 L66.5 0 L68 0.1 L69.5 0.4 L71 1 L72.5 1.8 L74 3 L75.5 4.8 L77 7.9 L78.5 6.3 L80 4 L81.5 2.5 L83 1.5 L84.5 0.8 L86 0.3 L87.5 0 L89 0 L90.5 0.2 L92 0.6 L93.5 1.2 L95 2.1 L96.5 3.4 L98 5.3 L99.5 9.4 L101 5.7 L102.5 3.6 L104 2.2 L105.5 1.3 L107 0.6 L108.5 0.2 L110 0 L111.5 0 L113 0.2 L114.5 0.7 L116 1.3 L117.5 2.3 L119 3.7 L120.5 5.9 L122 8.8 L123.5 5.1 L125 3.2 L126.5 2 L128 1.1 L129.5 0.5 L131 0.2 L132.5 0 L134 0.1 L135.5 0.3 L137 0.8 L138.5 1.5 L140 2.6 L141.5 4.1 L143 6.6 L144.5 7.5 L146 4.6 L147.5 2.9 L149 1.8 L150.5 0.9 L152 0.4 L153.5 0.1 L155 0 L156.5 0.1 L158 0.4 L159.5 0.9 L161 1.8 L162.5 2.9 L164 4.6 L165.5 7.5 L167 6.6 L168.5 4.1 L170 2.6 L171.5 1.5 L173 0.8 L174.5 0.3 L176 0.1 L177.5 0 L179 0.2 L180.5 0.5 L182 1.1 L183.5 2 L185 3.2 L186.5 5.1 L188 8.8 L189.5 5.9 L191 3.7 L192.5 2.3 L194 1.3 L195.5 0.7 L197 0.2 L198.5 0 L200 0 L201.5 0.2 L203 0.6 L204.5 1.3 L206 2.2 L207.5 3.6 L209 5.7 L210.5 9.4 L212 5.3 L213.5 3.4 L215 2.1 L216.5 1.2 L218 0.6 L219.5 0.2 L221 0 L222.5 0 L224 0.3 L225.5 0.8 L227 1.5 L228.5 2.5 L230 4 L231.5 6.3 L233 7.9 L234.5 4.8 L236 3 L237.5 1.8 L239 1 L240.5 0.4 L242 0.1 L243.5 0 L245 0.1 L246.5 0.4 L248 0.9 L249.5 1.7 L251 2.8 L252.5 4.4 L254 7.2 L255.5 6.9 L257 4.3 L258.5 2.7 L260 1.6 L261.5 0.8 L263 0.3 L264.5 0.1 L266 0 L267.5 0.1 L269 0.5 L270.5 1.1 L272 1.9 L273.5 3.1 L275 4.9 L276.5 8.3 L278 6.1 L279.5 3.9 L281 2.4 L282.5 1.4 L284 0.7 L285.5 0.3 L287 0 L288.5 0 L290 0.2 L291.5 0.6 L293 1.2 L294.5 2.1 L296 3.5 L297.5 5.5 L299 11 L304.5 12.5 L306.5 14 L307.8 15.5 L308.8 17 L309.4 18.5 L309.8 20 L310 21.5 L310 23 L309.7 24.5 L309.3 26 L308.6 27.5 L307.6 29 L306.2 30.5 L303.9 31.9 L301.7 33.4 L305.1 34.9 L306.9 36.4 L308.1 37.9 L308.9 39.4 L309.5 40.9 L309.9 42.4 L310 43.9 L309.9 45.4 L309.7 46.9 L309.2 48.4 L308.4 49.9 L307.3 51.4 L305.8 52.9 L303.2 54.4 L302.8 55.9 L305.5 57.4 L307.2 58.9 L308.3 60.4 L309.1 61.9 L309.6 63.4 L309.9 64.9 L310 66.4 L309.9 67.9 L309.6 69.4 L309 70.8 L308.2 72.3 L307 73.8 L305.3 75.3 L302.3 76.8 L303.6 78.3 L306 79.8 L307.5 81.3 L308.5 82.8 L309.2 84.3 L309.7 85.8 L309.9 87.3 L310 88.8 L309.8 90.3 L309.5 91.8 L308.9 93.3 L308 94.8 L306.7 96.3 L304.8 97.8 L300.9 99.3 L304.2 100.8 L306.3 102.3 L307.7 103.8 L308.7 105.3 L309.4 106.8 L309.8 108.3 L310 109.8 L310 111.2 L309.8 112.7 L309.4 114.2 L308.7 115.7 L307.7 117.2 L306.3 118.7 L304.2 120.2 L300.9 121.7 L304.8 123.2 L306.7 124.7 L308 126.2 L308.9 127.7 L309.5 129.2 L309.8 130.7 L310 132.2 L309.9 133.7 L309.7 135.2 L309.2 136.7 L308.5 138.2 L307.5 139.7 L306 141.2 L303.6 142.7 L302.3 144.2 L305.3 145.7 L307 147.2 L308.2 148.7 L309 150.2 L309.6 151.6 L309.9 153.1 L310 154.6 L309.9 156.1 L309.6 157.6 L309.1 159.1 L308.3 160.6 L307.2 162.1 L305.5 163.6 L302.8 165.1 L303.2 166.6 L305.8 168.1 L307.3 169.6 L308.4 171.1 L309.2 172.6 L309.7 174.1 L309.9 175.6 L310 177.1 L309.9 178.6 L309.5 180.1 L308.9 181.6 L308.1 183.1 L306.9 184.6 L305.1 186.1 L301.7 187.6 L303.9 189.1 L306.2 190.5 L307.6 192 L308.6 193.5 L309.3 195 L309.7 196.5 L310 198 L310 199.5 L309.8 201 L309.4 202.5 L308.8 204 L307.8 205.5 L306.5 207 L304.5 208.5 L299 210 L304.5 211.5 L306.5 213 L307.8 214.5 L308.8 216 L309.4 217.5 L309.8 219 L310 220.5 L310 222 L309.7 223.5 L309.3 225 L308.6 226.5 L307.6 228 L306.2 229.5 L303.9 230.9 L301.7 232.4 L305.1 233.9 L306.9 235.4 L308.1 236.9 L308.9 238.4 L309.5 239.9 L309.9 241.4 L310 242.9 L309.9 244.4 L309.7 245.9 L309.2 247.4 L308.4 248.9 L307.3 250.4 L305.8 251.9 L303.2 253.4 L302.8 254.9 L305.5 256.4 L307.2 257.9 L308.3 259.4 L309.1 260.9 L309.6 262.4 L309.9 263.9 L310 265.4 L309.9 266.9 L309.6 268.4 L309 269.8 L308.2 271.3 L307 272.8 L305.3 274.3 L302.3 275.8 L303.6 277.3 L306 278.8 L307.5 280.3 L308.5 281.8 L309.2 283.3 L309.7 284.8 L309.9 286.3 L310 287.8 L309.8 289.3 L309.5 290.8 L308.9 292.3 L308 293.8 L306.7 295.3 L304.8 296.8 L300.9 298.3 L304.2 299.8 L306.3 301.3 L307.7 302.8 L308.7 304.3 L309.4 305.8 L309.8 307.3 L310 308.8 L310 310.2 L309.8 311.7 L309.4 313.2 L308.7 314.7 L307.7 316.2 L306.3 317.7 L304.2 319.2 L300.9 320.7 L304.8 322.2 L306.7 323.7 L308 325.2 L308.9 326.7 L309.5 328.2 L309.8 329.7 L310 331.2 L309.9 332.7 L309.7 334.2 L309.2 335.7 L308.5 337.2 L307.5 338.7 L306 340.2 L303.6 341.7 L302.3 343.2 L305.3 344.7 L307 346.2 L308.2 347.7 L309 349.2 L309.6 350.6 L309.9 352.1 L310 353.6 L309.9 355.1 L309.6 356.6 L309.1 358.1 L308.3 359.6 L307.2 361.1 L305.5 362.6 L302.8 364.1 L303.2 365.6 L305.8 367.1 L307.3 368.6 L308.4 370.1 L309.2 371.6 L309.7 373.1 L309.9 374.6 L310 376.1 L309.9 377.6 L309.5 379.1 L308.9 380.6 L308.1 382.1 L306.9 383.6 L305.1 385.1 L301.7 386.6 L303.9 388.1 L306.2 389.5 L307.6 391 L308.6 392.5 L309.3 394 L309.7 395.5 L310 397 L310 398.5 L309.8 400 L309.4 401.5 L308.8 403 L307.8 404.5 L306.5 406 L304.5 407.5 L299 409 L297.5 414.5 L296 416.5 L294.5 417.9 L293 418.8 L291.5 419.4 L290 419.8 L288.5 420 L287 420 L285.5 419.7 L284 419.3 L282.5 418.6 L281 417.6 L279.5 416.1 L278 413.9 L276.5 411.7 L275 415.1 L273.5 416.9 L272 418.1 L270.5 418.9 L269 419.5 L267.5 419.9 L266 420 L264.5 419.9 L263 419.7 L261.5 419.2 L260 418.4 L258.5 417.3 L257 415.7 L255.5 413.1 L254 412.8 L252.5 415.6 L251 417.2 L249.5 418.3 L248 419.1 L246.5 419.6 L245 419.9 L243.5 420 L242 419.9 L240.5 419.6 L239 419 L237.5 418.2 L236 417 L234.5 415.2 L233 412.1 L231.5 413.7 L230 416 L228.5 417.5 L227 418.5 L225.5 419.2 L224 419.7 L222.5 420 L221 420 L219.5 419.8 L218 419.4 L216.5 418.8 L215 417.9 L213.5 416.6 L212 414.7 L210.5 410.6 L209 414.3 L207.5 416.4 L206 417.8 L204.5 418.7 L203 419.4 L201.5 419.8 L200 420 L198.5 420 L197 419.8 L195.5 419.3 L194 418.7 L192.5 417.7 L191 416.3 L189.5 414.1 L188 411.2 L186.5 414.9 L185 416.8 L183.5 418 L182 418.9 L180.5 419.5 L179 419.8 L177.5 420 L176 419.9 L174.5 419.7 L173 419.2 L171.5 418.5 L170 417.4 L168.5 415.9 L167 413.4 L165.5 412.5 L164 415.4 L162.5 417.1 L161 418.2 L159.5 419.1 L158 419.6 L156.5 419.9 L155 420 L153.5 419.9 L152 419.6 L150.5 419.1 L149 418.2 L147.5 417.1 L146 415.4 L144.5 412.5 L143 413.4 L141.5 415.9 L140 417.4 L138.5 418.5 L137 419.2 L135.5 419.7 L134 419.9 L132.5 420 L131 419.8 L129.5 419.5 L128 418.9 L126.5 418 L125 416.8 L123.5 414.9 L122 411.2 L120.5 414.1 L119 416.3 L117.5 417.7 L116 418.7 L114.5 419.3 L113 419.8 L111.5 420 L110 420 L108.5 419.8 L107 419.4 L105.5 418.7 L104 417.8 L102.5 416.4 L101 414.3 L99.5 410.6 L98 414.7 L96.5 416.6 L95 417.9 L93.5 418.8 L92 419.4 L90.5 419.8 L89 420 L87.5 420 L86 419.7 L84.5 419.2 L83 418.5 L81.5 417.5 L80 416 L78.5 413.7 L77 412.1 L75.5 415.2 L74 417 L72.5 418.2 L71 419 L69.5 419.6 L68 419.9 L66.5 420 L65 419.9 L63.5 419.6 L62 419.1 L60.5 418.3 L59 417.2 L57.5 415.6 L56 412.8 L54.5 413.1 L53 415.7 L51.5 417.3 L50 418.4 L48.5 419.2 L47 419.7 L45.5 419.9 L44 420 L42.5 419.9 L41 419.5 L39.5 418.9 L38 418.1 L36.5 416.9 L35 415.1 L33.5 411.7 L32 413.9 L30.5 416.1 L29 417.6 L27.5 418.6 L26 419.3 L24.5 419.7 L23 420 L21.5 420 L20 419.8 L18.5 419.4 L17 418.8 L15.5 417.9 L14 416.5 L12.5 414.5 L11 409 L5.5 407.5 L3.5 406 L2.2 404.5 L1.2 403 L0.6 401.5 L0.2 400 L0 398.5 L0 397 L0.3 395.5 L0.7 394 L1.4 392.5 L2.4 391 L3.8 389.5 L6.1 388.1 L8.3 386.6 L4.9 385.1 L3.1 383.6 L1.9 382.1 L1.1 380.6 L0.5 379.1 L0.1 377.6 L0 376.1 L0.1 374.6 L0.3 373.1 L0.8 371.6 L1.6 370.1 L2.7 368.6 L4.2 367.1 L6.8 365.6 L7.2 364.1 L4.5 362.6 L2.8 361.1 L1.7 359.6 L0.9 358.1 L0.4 356.6 L0.1 355.1 L0 353.6 L0.1 352.1 L0.4 350.6 L1 349.2 L1.8 347.7 L3 346.2 L4.7 344.7 L7.7 343.2 L6.4 341.7 L4 340.2 L2.5 338.7 L1.5 337.2 L0.8 335.7 L0.3 334.2 L0.1 332.7 L0 331.2 L0.2 329.7 L0.5 328.2 L1.1 326.7 L2 325.2 L3.3 323.7 L5.2 322.2 L9.1 320.7 L5.8 319.2 L3.7 317.7 L2.3 316.2 L1.3 314.7 L0.6 313.2 L0.2 311.7 L0 310.2 L0 308.8 L0.2 307.3 L0.6 305.8 L1.3 304.3 L2.3 302.8 L3.7 301.3 L5.8 299.8 L9.1 298.3 L5.2 296.8 L3.3 295.3 L2 293.8 L1.1 292.3 L0.5 290.8 L0.2 289.3 L0 287.8 L0.1 286.3 L0.3 284.8 L0.8 283.3 L1.5 281.8 L2.5 280.3 L4 278.8 L6.4 277.3 L7.7 275.8 L4.7 274.3 L3 272.8 L1.8 271.3 L1 269.8 L0.4 268.4 L0.1 266.9 L0 265.4 L0.1 263.9 L0.4 262.4 L0.9 260.9 L1.7 259.4 L2.8 257.9 L4.5 256.4 L7.2 254.9 L6.8 253.4 L4.2 251.9 L2.7 250.4 L1.6 248.9 L0.8 247.4 L0.3 245.9 L0.1 244.4 L0 242.9 L0.1 241.4 L0.5 239.9 L1.1 238.4 L1.9 236.9 L3.1 235.4 L4.9 233.9 L8.3 232.4 L6.1 230.9 L3.8 229.5 L2.4 228 L1.4 226.5 L0.7 225 L0.3 223.5 L0 222 L0 220.5 L0.2 219 L0.6 217.5 L1.2 216 L2.2 214.5 L3.5 213 L5.5 211.5 L11 210 L5.5 208.5 L3.5 207 L2.2 205.5 L1.2 204 L0.6 202.5 L0.2 201 L0 199.5 L0 198 L0.3 196.5 L0.7 195 L1.4 193.5 L2.4 192 L3.8 190.5 L6.1 189.1 L8.3 187.6 L4.9 186.1 L3.1 184.6 L1.9 183.1 L1.1 181.6 L0.5 180.1 L0.1 178.6 L0 177.1 L0.1 175.6 L0.3 174.1 L0.8 172.6 L1.6 171.1 L2.7 169.6 L4.2 168.1 L6.8 166.6 L7.2 165.1 L4.5 163.6 L2.8 162.1 L1.7 160.6 L0.9 159.1 L0.4 157.6 L0.1 156.1 L0 154.6 L0.1 153.1 L0.4 151.6 L1 150.2 L1.8 148.7 L3 147.2 L4.7 145.7 L7.7 144.2 L6.4 142.7 L4 141.2 L2.5 139.7 L1.5 138.2 L0.8 136.7 L0.3 135.2 L0.1 133.7 L0 132.2 L0.2 130.7 L0.5 129.2 L1.1 127.7 L2 126.2 L3.3 124.7 L5.2 123.2 L9.1 121.7 L5.8 120.2 L3.7 118.7 L2.3 117.2 L1.3 115.7 L0.6 114.2 L0.2 112.7 L0 111.2 L0 109.8 L0.2 108.3 L0.6 106.8 L1.3 105.3 L2.3 103.8 L3.7 102.3 L5.8 100.8 L9.1 99.3 L5.2 97.8 L3.3 96.3 L2 94.8 L1.1 93.3 L0.5 91.8 L0.2 90.3 L0 88.8 L0.1 87.3 L0.3 85.8 L0.8 84.3 L1.5 82.8 L2.5 81.3 L4 79.8 L6.4 78.3 L7.7 76.8 L4.7 75.3 L3 73.8 L1.8 72.3 L1 70.8 L0.4 69.4 L0.1 67.9 L0 66.4 L0.1 64.9 L0.4 63.4 L0.9 61.9 L1.7 60.4 L2.8 58.9 L4.5 57.4 L7.2 55.9 L6.8 54.4 L4.2 52.9 L2.7 51.4 L1.6 49.9 L0.8 48.4 L0.3 46.9 L0.1 45.4 L0 43.9 L0.1 42.4 L0.5 40.9 L1.1 39.4 L1.9 37.9 L3.1 36.4 L4.9 34.9 L8.3 33.4 L6.1 31.9 L3.8 30.5 L2.4 29 L1.4 27.5 L0.7 26 L0.3 24.5 L0 23 L0 21.5 L0.2 20 L0.6 18.5 L1.2 17 L2.2 15.5 L3.5 14 L5.5 12.5 Z" fill="#F2A7B8"/><circle cx="11" cy="11" r="11" fill="#F2A7B8"/><circle cx="299" cy="11" r="11" fill="#F2A7B8"/><circle cx="299" cy="409" r="11" fill="#F2A7B8"/><circle cx="11" cy="409" r="11" fill="#F2A7B8"/><path d="M24.5 24.5 H285.5 V395.5 H24.5 Z" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2"/><path d="M26 26 H284 V394 H26 Z" fill="#FFFDF7"/></svg><span class="frame-art" style="left:14.516129032258066%;top:10.714285714285714%;width:70.96774193548387%;height:78.57142857142857%"><img src="/assets/images/home/art-rainbow.webp" alt="" loading="lazy" decoding="async"></span></span><span class="gx-label">their drawings</span></div>
+      <div class="gx-piece gx-c-illo"><span class="gx-print"><img src="/assets/images/home/illo-fort.webp" alt=""></span><span class="gx-label">the day, illustrated</span></div>
+      <div class="gx-piece gx-c-voice"><span class="gx-voice"><i class="gx-seal"></i><svg class="gx-wave" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,15 6,6 12,24 18,8 24,22 30,3 36,27 42,10 48,20 54,6 60,24 66,12 72,18 78,9 84,21 90,12 96,17 102,13 108,16 114,15 120,15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>0:19</b></span><span class="gx-label">their little voice</span></div>
+      <div class="gx-piece gx-c-film"><span class="gx-print gx-film"><img src="/assets/images/home/photo-maya-swing.webp" alt=""><i class="gx-play"></i></span><span class="gx-label">films of their year</span></div>
+      <div class="gx-piece gx-c-book"><img class="gx-bookcut" src="/assets/images/home/book-cover-ari.webp" alt="" width="720" height="731"><span class="gx-label">and a real book</span></div>
+      <div class="gx-piece gx-c-growth"><div class="gx-growth"><svg class="gx-ruler" viewBox="0 0 46 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="gxw1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F3E4C9"/><stop offset="1" stop-color="#EFDDBF"/></linearGradient></defs><rect width="46" height="200" fill="url(#gxw1)"/><path d="M36 10H46M36 20H46M36 30H46M36 40H46M36 60H46M36 70H46M36 80H46M36 90H46M36 110H46M36 120H46M36 130H46M36 140H46M36 160H46M36 170H46M36 180H46M36 190H46" fill="none" stroke="#C9A877"/><path d="M26 50H46M26 100H46M26 150H46" fill="none" stroke="#C9A877" stroke-width="2"/><rect x="4" y="36" width="44" height="3" rx="1.5" fill="#4A4038" opacity=".85" transform="rotate(-2.4 23 36)"/><text x="16" y="122" transform="rotate(-90 16 122)" fill="#4A4038">Ari · Aug 21</text></svg><div class="gx-growth-body"><p class="gx-growth-who"><img src="/assets/images/home/portrait-ari.webp" alt=""><b>Ari · 11 months</b></p><div class="gx-growth-nums"><p><small>Weight</small><span>20 <i>lb</i> 10 <i>oz</i></span><em>↑ 1 lb 2 oz</em></p><p><small>Height</small><span>29.1 <i>in</i></span><em>↑ 0.8 in</em></p></div></div></div><span class="gx-label">how much they've grown</span></div>
+    </div>
+    <ul class="gx-promise">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="24" height="29" rx="2" fill="#fff" stroke="#2C2418" stroke-width="2.4" transform="rotate(-11 22 24)"/><g transform="rotate(7 27 25)"><rect x="15" y="10" width="24" height="29" rx="2" fill="#fff" stroke="#2C2418" stroke-width="2.4"/><rect x="18" y="13" width="18" height="17" fill="#FBE8B8"/><path d="M18 30l6-7 4 4 3-3 5 6z" fill="#6BB58A"/><circle cx="31.5" cy="18" r="2.6" fill="#F2B441"/></g></g></svg><div><strong>Their time back</strong><p>Momora goes through the photos and drafts the captions, so nobody has to do it at midnight.</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12q-3.5 6 0 12M39 12q3.5 6 0 12" stroke="#3FA8A1" stroke-width="2.6"/><rect x="17" y="5" width="14" height="21" rx="7" fill="#C9ECE9" stroke="#2C2418" stroke-width="2.4"/><path d="M12.5 21a11.5 11.5 0 0 0 23 0M24 32.5v7M17 42h14" stroke="#2C2418" stroke-width="2.4"/></g></svg><div><strong>The little things, saved</strong><p>The made-up words. The belly laugh. The drawings on the fridge. All dated, all in one place.</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 0 5a2.5 2.5 0 0 1 -5 0a2.5 2.5 0 0 1 -5 0a2.5 2.5 0 0 1 -5 0a2.5 2.5 0 0 1 -5 0a2.5 2.5 0 0 1 -5 0a2.5 2.5 0 0 1 -5 0a2.5 2.5 0 0 1 0 -5a2.5 2.5 0 0 1 0 -5a2.5 2.5 0 0 1 0 -5a2.5 2.5 0 0 1 0 -5a2.5 2.5 0 0 1 0 -5a2.5 2.5 0 0 1 0 -5a2.5 2.5 0 0 1 0 -5z" fill="#FBD3E2" stroke="#2C2418" stroke-width="2.2"/><rect x="14" y="12" width="20" height="25" fill="#fff" stroke="#2C2418" stroke-width="2"/><path d="M17 31c2.5-7 5.5-7.5 6.5-2.5s4 5 6.5-4" stroke="#D63E78" stroke-width="3"/><circle cx="29" cy="17.5" r="2.4" fill="#F2B441"/></g></svg><div><strong>A childhood to look back on</strong><p>Films to watch together and a book for the shelf, long after the toys are outgrown.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="gx-section" id="how" aria-labelledby="how-title">
+    <h2 class="gx-h2" id="how-title">The first years go so fast. <span>You're helping them hold on.</span></h2>
+    <p class="gx-sub">Parents of small kids have plenty of photos. What they don't have is time, sleep or a free hand. That's the part you're giving them.</p>
+    <ol class="gx-how">
+      <li>
+        <p class="gx-pain">“When did he start walking?” Thousands of photos, and not one of them says.</p>
+        <div class="gx-stage gx-stage--yellow" aria-hidden="true">
+          <div class="gx-line">
+            <p class="gx-line-top"><b>AUG 21</b> <img src="/assets/images/home/photo-ari-standing.webp" alt=""> Ari's first steps</p>
+            <p><b>JUL 14</b> “Hair sauce.”</p>
+            <p><b>JUL 5</b> <img src="/assets/images/home/photo-bubbles.webp" alt=""> Bubbles until dark</p>
+            <p class="gx-line-react">♥ Nina loved this</p>
+          </div>
         </div>
-        <div class="field">
-          <label for="note">Your note</label>
-          <textarea id="note" rows="5" maxlength="600" placeholder="Congratulations. I can't wait to see your family's first year."></textarea>
-          <span id="note-count" class="hint counter" aria-live="polite">0 / 600</span>
+        <h3>You give them the day he took his first steps.</h3>
+        <p>Momora keeps each moment on one private family timeline, with its date and the story behind it.</p>
+      </li>
+      <li>
+        <p class="gx-pain">She says something hilarious at bath time. By bedtime, it's gone.</p>
+        <div class="gx-stage gx-stage--blue" aria-hidden="true">
+          <div class="gx-compose">
+            <p class="gx-compose-bar"><span>Cancel</span><b>Save</b></p>
+            <p class="gx-compose-text">At bath time she called the shampoo “hair sauce” and refused to hear otherwise.</p>
+            <p class="gx-compose-foot"><img src="/assets/images/home/portrait-maya-5.webp" alt=""> Maya <span>Today</span></p>
+          </div>
+        </div>
+        <h3>You give them ten seconds to save what she said.</h3>
+        <p>They say it out loud or type it, hands still full of wet kid, and it's safe. You may hear it again at her wedding.</p>
+      </li>
+      <li>
+        <p class="gx-pain">They meant to make an album. That was two birthdays ago.</p>
+        <div class="gx-stage gx-stage--pink" aria-hidden="true"><img class="gx-stage-img" src="/assets/images/home/book-ari-born.webp" alt=""></div>
+        <h3>You give them an album that makes itself.</h3>
+        <p>Momora cuts short films through the year. When they want a printed book, it picks the moments and lays out every page.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="gx-import" id="import" aria-labelledby="import-title">
+    <div class="gx-import-in">
+      <div>
+        <p class="gx-hand">behind already? so is everyone.</p>
+        <h2 class="gx-h2" id="import-title">It even catches them up <span>on the years they missed.</span></h2>
+        <p class="gx-sub">Momora goes back through the photos on their phone, finds the days worth keeping, picks the best shots and drafts a caption for each one. They keep the ones they love.</p>
+        <ul class="gx-relief">
+          <li>No sorting through thousands of photos</li>
+          <li>No late nights trying to remember what happened when</li>
+          <li>No guilt about the second kid's empty baby book</li>
+        </ul>
+      </div>
+      <div class="gx-roll-wrap" role="img" aria-label="Momora picks the best photos out of a full camera roll and drafts a memory from them">
+        <div class="gx-roll">
+          <span><img src="/assets/images/home/photo-teeth.webp" alt="" loading="lazy"></span>
+          <span class="junk"></span>
+          <span class="keep"><img src="/assets/images/home/photo-bubbles.webp" alt="" loading="lazy"></span>
+          <span><img src="/assets/images/home/photo-ari-sleeping.webp" alt="" loading="lazy"></span>
+          <span class="junk"></span>
+          <span><img src="/assets/images/home/photo-theo-floor.webp" alt="" loading="lazy"></span>
+          <span class="keep"><img src="/assets/images/home/photo-theo-boat.webp" alt="" loading="lazy"></span>
+          <span class="dupe"><img src="/assets/images/home/photo-bubbles.webp" alt="" loading="lazy"></span>
+          <span><img src="/assets/images/home/photo-breakfast.webp" alt="" loading="lazy"></span>
+          <span><img src="/assets/images/home/photo-ari-highchair.webp" alt="" loading="lazy"></span>
+          <span class="junk"></span>
+          <span><img src="/assets/images/home/photo-maya-picnic.webp" alt="" loading="lazy"></span>
+          <span class="keep"><img src="/assets/images/home/photo-maya-pool.webp" alt="" loading="lazy"></span>
+          <span class="junk"></span>
+          <span><img src="/assets/images/home/photo-maya-talking.webp" alt="" loading="lazy"></span>
+          <span><img src="/assets/images/home/photo-theo-puddle.webp" alt="" loading="lazy"></span>
+          <span class="dupe"><img src="/assets/images/home/photo-maya-pool.webp" alt="" loading="lazy"></span>
+          <span><img src="/assets/images/home/photo-ari-reaching.webp" alt="" loading="lazy"></span>
+          <span class="dupe"><img src="/assets/images/home/photo-theo-boat.webp" alt="" loading="lazy"></span>
+          <span class="junk"></span>
+        </div>
+        <div class="gx-day">
+          <div class="gx-day-pics"><img src="/assets/images/home/photo-bubbles.webp" alt="" loading="lazy"><img src="/assets/images/home/photo-theo-boat.webp" alt="" loading="lazy"><img src="/assets/images/home/photo-maya-pool.webp" alt="" loading="lazy"></div>
+          <p class="gx-day-date">Sunday, July 5</p>
+          <p class="gx-day-text">Paddling pool, a cardboard boat, and bubbles until it got dark.</p>
+          <p class="gx-day-acts"><span>Not this one</span><b>Add to timeline</b></p>
         </div>
       </div>
-    </fieldset>
+    </div>
+  </section>
 
-    <p id="message" class="message" role="status" aria-live="polite"></p>
-    <button id="submit" type="submit" class="gift-btn">Continue to payment</button>
-    <p class="fine">You pay securely with Stripe. We email you a link to manage the gift.</p>
-  </form>
+  <section class="gx-section" id="what" aria-labelledby="what-title">
+    <h2 class="gx-h2" id="what-title">Most baby gifts get outgrown. <span>This one grows with their kids.</span></h2>
+    <p class="gx-sub">One day they'll want to hear that little voice again, and it will be there because you thought of it.</p>
+    <ul class="gx-gets">
+      <li>
+        <div class="gx-tile gx-tile--blue"><div class="gx-stack"><span></span><span><img src="/assets/images/home/photo-theo-boat.webp" alt="" loading="lazy"></span><span><img src="/assets/images/home/photo-theo-puddle.webp" alt="A stack of photo prints, with Theo jumping in a puddle on top" loading="lazy"><em>puddle day</em></span></div></div>
+        <h3>The photos, with their story</h3>
+        <p>Every photo and video keeps its date and what was going on that day.</p>
+      </li>
+      <li>
+        <div class="gx-tile gx-tile--purple"><div class="gx-ticket"><div class="gx-ticket-band"><i class="gx-seal"></i><svg class="gx-wave" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,15 6,6 12,24 18,8 24,22 30,3 36,27 42,10 48,20 54,6 60,24 66,12 72,18 78,9 84,21 90,12 96,17 102,13 108,16 114,15 120,15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>0:19</b></div><div class="gx-ticket-cap"><p>Ari's tenth “uh-oh” of the day.</p><p class="gx-foot"><time>JUL 8</time><span class="gx-chip">funny</span></p></div></div></div>
+        <h3>The sound of them at two</h3>
+        <p>The lisp, the made-up words, the way they say your name. Momora keeps the recording itself.</p>
+      </li>
+      <li>
+        <div class="gx-tile gx-tile--wall"><div class="gx-hung"><span class="gx-frame" style="aspect-ratio:280/207"><svg class="frame-svg" viewBox="0 0 280 207" width="100%" height="100%" aria-hidden="true" focusable="false"><defs><pattern id="gxf2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#4A8FD6" fill-opacity="0.5"/><rect width="8" height="4" fill="#4A8FD6" fill-opacity="0.5"/></pattern></defs><path d="M72.8 10.8 L140 -30 L207.2 10.8" fill="none" stroke="#6B5E4F" stroke-width="1.2" stroke-linecap="round"/><circle cx="140" cy="-30" r="3.4" fill="#5F4A36"/><circle cx="139" cy="-31.2" r="1.1" fill="#C9B79F"/><path d="M3 0 H277 A3 3 0 0 1 280 3 V204 A3 3 0 0 1 277 207 H3 A3 3 0 0 1 0 204 V3 A3 3 0 0 1 3 0 Z" fill="url(#gxf2)"/><path d="M3.5 0.5 H276.5 A3 3 0 0 1 279.5 3.5 V203.5 A3 3 0 0 1 276.5 206.5 H3.5 A3 3 0 0 1 0.5 203.5 V3.5 A3 3 0 0 1 3.5 0.5 Z" fill="none" stroke="#4A8FD6" stroke-width="1"/><path d="M16.5 16.5 H263.5 V190.5 H16.5 Z" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2"/><path d="M18 18 H262 V189 H18 Z" fill="#FFFDF7"/></svg><span class="frame-art" style="left:10.714285714285714%;top:14.492753623188406%;width:78.57142857142857%;height:71.01449275362319%"><img src="/assets/images/home/art-house.webp" alt="Crayon drawing of a house and a family under a sun, framed and hung from a nail" loading="lazy" decoding="async"></span></span></div><p class="gx-placard"><em>Our house</em><b>Maya, 4 years</b><span>Crayon on paper</span></p></div>
+        <h3>The fridge drawings</h3>
+        <p>They point the camera at a drawing and Momora hangs it in a gallery, with who made it and how old they were.</p>
+      </li>
+      <li>
+        <div class="gx-tile gx-tile--yellow"><div class="gx-quotecard"><p>Theo asked if the moon follows our car home. I said obviously.</p><p class="gx-react"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.7c0 5.9-8 10.8-8 10.8z" fill="currentColor"/></svg> 4 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> 2</p><p class="gx-foot"><time>JUL 12</time><span class="gx-chip gx-chip--wonder">wonder</span></p></div></div>
+        <h3>The funny things they say</h3>
+        <p>Written down with the date, before everyone forgets how it went.</p>
+      </li>
+      <li>
+        <div class="gx-tile gx-tile--green"><div class="gx-growth"><svg class="gx-ruler" viewBox="0 0 46 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="gxw2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F3E4C9"/><stop offset="1" stop-color="#EFDDBF"/></linearGradient></defs><rect width="46" height="200" fill="url(#gxw2)"/><path d="M36 10H46M36 20H46M36 30H46M36 40H46M36 60H46M36 70H46M36 80H46M36 90H46M36 110H46M36 120H46M36 130H46M36 140H46M36 160H46M36 170H46M36 180H46M36 190H46" fill="none" stroke="#C9A877"/><path d="M26 50H46M26 100H46M26 150H46" fill="none" stroke="#C9A877" stroke-width="2"/><rect x="4" y="36" width="44" height="3" rx="1.5" fill="#4A4038" opacity=".85" transform="rotate(-2.4 23 36)"/><text x="16" y="122" transform="rotate(-90 16 122)" fill="#4A4038">Ari · Aug 21</text></svg><div class="gx-growth-body"><p class="gx-growth-who"><img src="/assets/images/home/portrait-ari.webp" alt=""><b>Ari · 11 months</b></p><div class="gx-growth-nums"><p><small>Weight</small><span>20 <i>lb</i> 10 <i>oz</i></span><em>↑ 1 lb 2 oz</em></p><p><small>Height</small><span>29.1 <i>in</i></span><em>↑ 0.8 in</em></p></div></div></div></div>
+        <h3>The marks on the door frame</h3>
+        <p>Height and weight, with how much they've grown since last time. This door frame comes along when they move.</p>
+      </li>
+      <li>
+        <div class="gx-tile gx-film"><img src="/assets/images/home/photo-maya-pool.webp" alt="Still from a film: Maya pouring a watering can over her head" loading="lazy"><i class="gx-play"></i></div>
+        <h3>Films of their year</h3>
+        <p>One after every birthday, one at the end of December, and one on the 1st of each month with enough to show.</p>
+      </li>
+      <li>
+        <div class="gx-tile"><img src="/assets/images/home/illo-maya-kitchen.webp" alt="Illustration of Maya dancing in the kitchen with a colander on her head" loading="lazy"></div>
+        <h3>The moments nobody filmed</h3>
+        <p>They write one sentence and Momora paints it, with their own kids in it. It's optional, and it never redraws their photos.</p>
+      </li>
+      <li>
+        <div class="gx-tile"><img src="/assets/images/home/photo-maya-picnic.webp" alt="Maya eating strawberries at a picnic" loading="lazy"></div>
+        <h3>You, in on it</h3>
+        <p>They can invite you and everyone else who loves that kid. You see the new moments, send hearts and leave comments, and it costs nothing extra.</p>
+      </li>
+      <li>
+        <div class="gx-tile gx-tile--blue"><img src="/assets/images/home/book-ari-twelve-months.webp" alt="A memory book open at a page called How you changed in twelve months, with three portraits of Ari" loading="lazy"></div>
+        <h3>Theirs to keep</h3>
+        <p>After the year, nothing renews by itself. They can still read it all, and export every photo, video, recording and word.</p>
+      </li>
+    </ul>
+  </section>
 
-  <section class="gift-faq" aria-labelledby="gift-faq-title">
-    <h2 id="gift-faq-title">Good to know</h2>
+  <section class="gx-section" id="baby-book" aria-labelledby="story-title">
+    <h2 class="gx-h2" id="story-title">Please don't give them <span>a blank baby book.</span></h2>
+    <p class="gx-sub">It looks so sweet at the shower. Then they take it home, and you've given an exhausted new parent a hundred blanks to fill in by hand.</p>
+    <table class="gx-versus">
+      <thead><tr><th scope="col">What you think you're giving</th><th scope="col">What they open</th></tr></thead>
+      <tbody>
+        <tr><td>A sweet keepsake</td><td>A writing assignment, due during the newborn stage</td></tr>
+        <tr><td>A page for every milestone</td><td>Questions like “When did he first laugh?” that nobody wrote down</td></tr>
+        <tr><td>Something to treasure forever</td><td>One more unfinished thing at the back of the closet</td></tr>
+      </tbody>
+    </table>
+    <blockquote class="gx-quote">
+      <p>“I used to gift baby books to my pregnant friends. I now understand that was the same as saying: ‘Congratulations on the baby. Please complete this beautifully bound homework assignment while exhausted.’”</p>
+      <footer><img src="/assets/images/blog/authors/adriana-maronese.jpg" alt="" width="48" height="48" loading="lazy"><span><strong>Adriana Maronese</strong>, mother of two and co-founder of Momora, on the baby books she used to give. <a href="/blog/i-owe-an-apology-to-every-mom-i-ever-gifted-a-baby-book/">Read her apology</a></span></footer>
+    </blockquote>
+  </section>
+
+  <section class="gx-section gx-book" id="book" aria-labelledby="book-title">
+    <figure><img src="/assets/images/home/book-ari-laugh.webp" alt="An open Momora memory book on a bed: baby Ari asleep on Grandma, Ari laughing with his brother, and a code that plays the laugh" loading="lazy"></figure>
+    <div>
+      <h2 class="gx-h2" id="book-title">Give them the baby book <span>that gets made for them.</span></h2>
+      <p class="gx-sub">Momora turns what they've saved into a printed memory book. It picks the best moments, groups them into chapters and lays out every page. The parents look it over, swap any photos they want to, and order it.</p>
+      <ul class="gx-specs">
+        <li><strong>Hardcover</strong> with a matte finish, 8.3 inches square</li>
+        <li><strong>Real photo paper</strong>, 190gsm with a lustre finish</li>
+        <li><strong>Lay-flat pages</strong>, so a photo can run across both sides</li>
+        <li><strong>Up to 122 pages</strong> of photos, quotes, drawings and stories</li>
+        <li><strong>Codes that play their voice</strong> when you point a phone at the page</li>
+      </ul>
+      <p class="gx-deal"><span>The book is <strong>$99</strong> on its own.</span> <span>Give it together with a year of the app and you <mark>save $40</mark>.</span></p>
+      <button type="button" class="gx-btn" id="buy-book" data-product="year_book">Gift the app + book bundle <span aria-hidden="true">→</span></button>
+      <p class="gx-msg" id="buy-book-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="gx-section" id="card" aria-labelledby="card-title">
+    <h2 class="gx-h2" id="card-title">Make the card <span>you'll hand them.</span></h2>
+    <p class="gx-sub">Your note goes on the back and a photo on the front. You print it on one sheet, cut it out and fold it in half.</p>
+    <div class="gx-preview">
+      <form class="gx-form" id="preview-form" autocomplete="off">
+        <label>The parents' names <span class="gx-optional">who the gift is for</span><input id="pv-parents" maxlength="80" placeholder="Sam and Alex"></label>
+        <label>The kids' names <span class="gx-optional">optional, one or more. Skip it if the baby isn't here yet.</span><input id="pv-children" maxlength="60" placeholder="Ari, or Maya and Theo"></label>
+        <label>A photo for the front <span class="gx-optional">optional: the kids, the bump, the happy couple. It stays on this device.</span><input id="pv-photo" type="file" accept="image/*"></label>
+        <label>Your note <textarea id="pv-note" rows="4" maxlength="600" placeholder="For all the little things you're too busy to write down. I want to see every one of them."></textarea></label>
+        <label>Your name <input id="pv-giver" maxlength="80" placeholder="Nina"></label>
+        <button type="submit" class="gx-btn">Use this card <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="gx-cardbox">
+        <input type="checkbox" id="flip" class="gx-flip-toggle" aria-label="Show the back of the card" checked>
+        <div class="gx-flip">
+          <article class="gx-card gx-card--front" aria-label="Front of the card">
+            <div class="gx-card-photo"><img id="out-photo" src="/assets/images/home/photo-ari-clapping.webp" alt="Sample photo of baby Ari clapping"></div>
+            <p class="gx-card-title" id="out-title">The story of Ari</p>
+            <p class="gx-card-brand" aria-hidden="true"><span class="brand-name">Momora</span><span class="brand-dot"></span></p>
+          </article>
+          <article class="gx-card gx-card--back" aria-label="Back of the card">
+            <div class="gx-card-letter">
+            <h3 id="out-to">For Sam and Alex</h3>
+            <p class="gx-card-note" id="out-note">For all the little things you're too busy to write down. I want to see every one of them.</p>
+            <p class="gx-card-from" id="out-from">From Nina</p>
+            </div>
+            <div class="gx-card-claim">
+              <img src="/assets/images/home/sample-qr-card.svg" alt="" width="80" height="80">
+              <p><strong>Your gift: a year of Momora</strong> Scan to start your family journal. Your year starts when you claim it.</p>
+            </div>
+          </article>
+        </div>
+        <label class="gx-flip-btn" for="flip"><span aria-hidden="true">↻</span> Flip the card</label>
+        <p class="gx-fine" id="sample-hint">Sample photo. Add yours, or leave it off.</p>
+      </div>
+    </div>
+    <p class="gx-note"><strong>Not sure what to write yet?</strong> Skip this for now. After you pay, you choose: print the card, or have us email them your note and the gift on the day you pick.</p>
+  </section>
+
+  <section class="gx-section" id="gift" aria-labelledby="price-title">
+    <h2 class="gx-h2" id="price-title">Choose their gift.</h2>
+    <p class="gx-sub">You pay once. The parents don't pay anything to start, and nothing renews when the year ends.</p>
+    <p class="gx-notice" id="card-saved" hidden>Your card is saved. Choose their gift, and your names and note will be filled in after you pay.</p>
+    <p class="gx-notice" id="cancel-notice" hidden>No payment was taken. Pick up where you left off whenever you're ready.</p>
+    <div class="gx-plans">
+      <div class="gx-plan gx-plan--top">
+        <p class="gx-badge">Save $40</p>
+        <h3>The app + book bundle</h3>
+        <p class="gx-plan-price"><s><span class="gx-vh">Bought separately: </span>$158.99</s> <strong>$119</strong></p>
+        <ul>
+          <li>A full year of Momora for the whole family</li>
+          <li>A printed hardcover memory book, made from what they save</li>
+          <li>Printable gift card, or an email on the day you pick</li>
+        </ul>
+        <button type="button" class="gx-btn" id="buy-bundle" data-product="year_book">Gift the app + book bundle <span aria-hidden="true">→</span></button>
+        <p class="gx-msg" id="buy-bundle-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="gx-plan">
+        <h3>The app</h3>
+        <p class="gx-plan-price"><strong>$59.99</strong></p>
+        <ul>
+          <li>A full year of Momora for the whole family</li>
+          <li>Printable gift card, or an email on the day you pick</li>
+        </ul>
+        <button type="button" class="gx-btn gx-btn--quiet" id="buy-year" data-product="year">Gift the app <span aria-hidden="true">→</span></button>
+        <p class="gx-msg" id="buy-year-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="gx-fine gx-after">You pay securely with Stripe, then choose how to give it: print a card, or pick a day for us to email it.</p>
+    <noscript><p class="gx-notice">Turn on JavaScript to buy a gift, or email hello@usemomora.com.</p></noscript>
+    <p class="gx-fine gx-ship"><strong>About the book:</strong> the parents order it in the app once they've saved enough for one, any time in the two years after they claim the gift. They pay shipping then. Books ship to the US, Canada, Mexico, Australia, New Zealand, Japan, Singapore, Switzerland and Norway, not yet to the UK or EU.</p>
+  </section>
+
+  <section class="gx-section gx-faq" aria-labelledby="faq-title">
+    <h2 class="gx-h2" id="faq-title">Good to know</h2>
     <details>
-      <summary>When does the year start?</summary>
-      <p>When they claim the gift, not when you buy it. A gift bought for a due date in the spring starts in the spring.</p>
+      <summary>The baby isn't here yet. Is it too early?</summary>
+      <p>No. The gift never expires, and their year starts the day they claim it. Give it at the baby shower and they can start when the baby arrives.</p>
+    </details>
+    <details>
+      <summary>How do they get the gift?</summary>
+      <p>You choose after you pay. We email it to them with your note on the day you pick, or you print the card and give it yourself. You can switch until they claim it. They open the link or scan the code, claim the gift with their email address and sign in to the app with the same one.</p>
+    </details>
+    <details>
+      <summary>Will they have to keep up with it?</summary>
+      <p>No. There are no streaks. They can skip a month and pick up where they are.</p>
     </details>
     <details>
       <summary>What if they already use Momora?</summary>
-      <p>The gift year starts when their current subscription period ends. They should turn off auto-renew in their App Store or Google Play settings so they are not charged twice. The claim page reminds them.</p>
+      <p>The gift year starts when the time they've already paid for runs out. They should turn off auto-renew in their App Store or Google Play settings so they aren't charged twice. The claim page reminds them.</p>
     </details>
     <details>
       <summary>Can I get a refund?</summary>
-      <p>Yes. You get a full refund any time before the gift is claimed. Email <a href="mailto:hello@usemomora.com">hello@usemomora.com</a>.</p>
-    </details>
-    <details>
-      <summary>Does the gift expire?</summary>
-      <p>No. An unclaimed gift never expires.</p>
+      <p>Yes, in full, any time before they claim it. Email <a href="mailto:hello@usemomora.com">hello@usemomora.com</a>.</p>
     </details>
   </section>
 </main>

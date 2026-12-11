@@ -19,7 +19,6 @@
 /* Steps and either/or choice cards */
 .gift fieldset { border: 0; padding: 0; margin: 40px 0 0; min-width: 0; }
 .gift legend { font: 500 clamp(24px, 3vw, 30px)/1.2 var(--display); padding: 0; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
-.step-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--pink); color: white; font: 700 15px var(--body); }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .choice { position: relative; display: block; cursor: pointer; font-weight: 400; }
 .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -28,7 +27,6 @@
 .choice input:checked + .choice-body { border-color: var(--pink); box-shadow: 0 0 0 3px #d63e7826; background: #fff9fb; }
 .choice input:focus-visible + .choice-body { outline: 3px solid var(--pink); outline-offset: 3px; }
 .choice-title { font: 700 17px/1.3 var(--body); color: var(--ink); }
-.choice-price { font: 500 28px/1.1 var(--display); color: var(--ink); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .choice-text { font-size: 14px; line-height: 1.5; color: var(--muted); }
 .tag { font: 700 12px/1 var(--body); background: var(--green); color: #1f5a37; border-radius: 999px; padding: 5px 9px; }
 
@@ -40,7 +38,12 @@
 .gift input:not([type=radio]), .gift textarea { display: block; width: 100%; margin-top: 6px; border: 1px solid #ada4a0; border-radius: 12px; min-height: 46px; padding: 10px 14px; font: 400 16px/1.5 var(--body); background: white; color: var(--ink); }
 .gift textarea { resize: vertical; }
 .gift form { display: grid; gap: 8px; }
-#gift-form, #delivery-form, .gift-private form { margin-top: 24px; }
+.gift-private form { margin-top: 24px; }
+#setup-form .gift-btn { margin-top: 16px; }
+#edit { margin-top: 24px; }
+.quick { margin-top: 32px; padding: 14px 0; border-top: 1px solid var(--line); }
+.quick summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+.quick a { color: var(--pink-dark); }
 
 /* Buttons */
 .gift-btn, .gift button[type=submit] { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 0; border-radius: 12px; background: var(--pink-dark); color: white; font: 700 16px/1.2 var(--body); cursor: pointer; text-align: center; }
@@ -48,17 +51,10 @@
 .gift-btn.secondary { background: transparent; color: var(--pink-dark); border: 2px solid var(--pink-dark); }
 .gift-btn.secondary:hover { background: #fff0f5; color: var(--pink-dark); }
 .gift button:disabled { opacity: .65; cursor: default; }
-#gift-form .gift-btn { width: 100%; margin-top: 16px; }
 .actions, .badges { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
 .actions button { color: var(--pink-dark); border: 0; background: transparent; padding: 0; font: 700 14px var(--body); cursor: pointer; }
 .badges img { width: auto; height: 40px; }
 
-/* Faq */
-.gift-faq { margin-top: 64px; }
-.gift-faq details { border-top: 1px solid var(--line); padding: 14px 0; }
-.gift-faq details:last-child { border-bottom: 1px solid var(--line); }
-.gift-faq summary { font-weight: 700; cursor: pointer; color: var(--ink); }
-.gift-faq details p { margin: 10px 0 0; }
 
 /* Manage + claim */
 .note { margin: 24px 0; padding: 18px 22px; background: #fff9fb; border-left: 4px solid var(--pink); border-radius: 0 12px 12px 0; font: italic 400 20px/1.5 var(--display); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }

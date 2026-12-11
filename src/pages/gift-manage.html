@@ -31,21 +31,9 @@
         <div><dt id="fact-date-label">Sending on</dt><dd id="fact-date"></dd></div>
       </dl>
 
-      <form id="delivery-form" hidden>
-        <div class="field">
-          <label for="edit-email">Their email</label>
-          <input id="edit-email" type="email" maxlength="254" autocomplete="off" required>
-        </div>
-        <div id="edit-date-field" class="field">
-          <label for="edit-date">Delivery date</label>
-          <input id="edit-date" type="date" required>
-        </div>
-        <button id="edit-submit" type="submit" class="gift-btn">Save changes</button>
-      </form>
-
       <div id="give-box" hidden>
         <a id="card-link" class="gift-btn" href="#">Print the gift card</a>
-        <label for="claim-url" class="box-label">Or share this link</label>
+        <label id="claim-label" for="claim-url" class="box-label">Or share this link</label>
         <div class="copy-row">
           <input id="claim-url" readonly>
           <button id="copy-link" type="button" class="gift-btn secondary">Copy link</button>
@@ -54,6 +42,62 @@
         <p id="gift-code" class="code"></p>
         <p class="warn">Anyone with the link or the code can claim this gift. Share it only with the person it is for.</p>
       </div>
+
+      <button id="edit" type="button" class="gift-btn secondary" hidden>Change the details</button>
+
+      <form id="setup-form" hidden>
+        <div class="choices" role="radiogroup" aria-label="How do you want to give it?">
+          <label class="choice">
+            <input type="radio" name="delivery" id="delivery-self" value="self" checked>
+            <span class="choice-body">
+              <span class="choice-title">I'll give it myself</span>
+              <span class="choice-text">Print a card or share a link. We won't contact them.</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="delivery" id="delivery-email" value="email">
+            <span class="choice-body">
+              <span class="choice-title">Email it to them</span>
+              <span class="choice-text">We send your note and the gift on the day you pick.</span>
+            </span>
+          </label>
+        </div>
+        <div class="fields">
+          <div class="field">
+            <label for="recipient-name">Their name</label>
+            <input id="recipient-name" maxlength="80" autocomplete="off" placeholder="Sam and Alex" required>
+          </div>
+          <div id="email-fields" class="fields-inner" hidden>
+            <div class="field">
+              <label for="edit-email">Their email</label>
+              <input id="edit-email" type="email" maxlength="254" autocomplete="off">
+            </div>
+            <div id="edit-date-field" class="field">
+              <label for="edit-date">Delivery date</label>
+              <input id="edit-date" type="date">
+              <span class="hint">We send it at 9:00 in the morning, your time. If that has passed today, it goes out right away.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="note">Your note (optional)</label>
+            <textarea id="note" rows="4" maxlength="600"></textarea>
+            <span id="note-count" class="hint counter">0 / 600</span>
+          </div>
+          <div class="field">
+            <label for="giver-name">Your name</label>
+            <input id="giver-name" maxlength="80" autocomplete="name" required>
+          </div>
+        </div>
+        <button id="setup-submit" type="submit" class="gift-btn">Make my gift card</button>
+      </form>
+
+      <details id="quick" class="quick" hidden>
+        <summary>In a hurry? The gift already works.</summary>
+        <p>Send them this link now, and come back for the card any time.</p>
+        <p><a id="quick-url" href="#"></a></p>
+        <p>Gift code: <strong id="quick-code"></strong></p>
+        <p class="warn">Anyone with the link or the code can claim this gift.</p>
+      </details>
 
       <p id="emailed" class="fine" hidden>We also emailed you this page's link.</p>
       <p id="start-over" class="fine" hidden><a href="/gift/">Give a gift</a></p>

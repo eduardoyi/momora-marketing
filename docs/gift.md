@@ -4,8 +4,8 @@ Four pages sell and deliver a gift of Momora Plus (a year, optionally with one p
 
 | Page | Source | Output | Indexed | Analytics |
 |---|---|---|---|---|
-| Buy a gift | `src/pages/gift.html`, `src/js/gift-script.js` | `/gift/` | yes (in sitemap) | normal site GTM |
-| Buyer confirmation and manage | `gift-manage.html`, `gift-manage-script.js` | `/gift/manage/` | noindex | none |
+| Landing page and purchase | `src/pages/gift.html`, `src/css/gift-landing.css`, `src/js/gift-landing.js` | `/gift/` | yes (in sitemap) | normal site GTM |
+| After payment: choose how to give it, and manage | `gift-manage.html`, `gift-manage-script.js` | `/gift/manage/` | noindex | none |
 | Recipient claim | `gift-claim.html`, `gift-claim-script.js` | `/gift/claim/` | noindex | none |
 | Printable card | `gift-card.html`, `gift-card-script.js` | `/gift/card/` | noindex | none |
 
@@ -17,8 +17,8 @@ Same as the friends pass: `npm run build` reads `MOMORA_SUPABASE_URL` and `MOMOR
 
 ## Flows
 
-- Buy: pick product, pick delivery (email or give it yourself), `create_checkout`, redirect to the returned Stripe URL. Email delivery sends `deliverAt` as 9:00 in the buyer's local time on the chosen date; today after 9:00 means now. Dates are clamped inside the server's 400-day window. The form is kept in `sessionStorage` (try/catch) so `?checkout=cancelled` can restore it. It is cleared on a normal visit and after payment is confirmed.
-- Manage: `?session_id=cs_...` calls `confirmation`, polling every 2 seconds for about 30 seconds, then moves the manage token into `#<token>` and loads `get_manage`. A receipt-email link opens `#<token>` directly. The token stays in the fragment so a bookmark works; fragments are never sent to a server. `update_delivery` handles email and date changes; a gift already sent is re-sent now.
+- Buy: a plan button calls `create_checkout` with the product and goes to the returned Stripe URL. Nothing else is asked. If the visitor used the card maker, their names and note go along and are saved with the gift, so they are filled in after payment on any device. `?checkout=cancelled` restores the card.
+- Manage: `?session_id=cs_...` calls `confirmation`, polling every 2 seconds for about 30 seconds, then moves the manage token into `#<token>` and loads `get_manage` (polling on while it still says `awaiting_payment`, because Stripe's redirect can beat its webhook). A `needs_setup` gift shows the setup form: print a card or have us email it, the names and the note. "In a hurry?" shows the link and code, which work from payment on. `set_delivery` saves the form. "Change the details" reopens it until the gift is claimed, including switching between card and email; a gift already sent is re-sent now. Email goes out at 9:00 in the buyer's local time on the chosen date; today after 9:00 means now. The token stays in the fragment so a bookmark works; fragments are never sent to a server.
 - Claim: `#XXXX-XXXX-XXXX-XXXX` (or typed in, any case, dashes optional) calls `preview`, then email one-time code sign-in (Supabase Auth over `fetch`, as on the pass page), then `redeem_gift`. A failed redeem retries with the verified session, never reusing the spent code.
 - Card: `#<manage token>` calls `get_manage`; only `ready_to_give` renders the card. The QR code of `claimUrl` is drawn in the browser from numbers only, so the URL never leaves the page. Print layout is one landscape US Letter sheet, printed on one side: back of the card on the left, front on the right, 10x7 inches with corner crop marks and fold marks. Cut and folded with the printing outside, it is a 5x7 card (`@media print`, `@page` margin 0).
 
@@ -29,12 +29,12 @@ Same as the friends pass: `npm run build` reads `MOMORA_SUPABASE_URL` and `MOMOR
 - The buy page may use site analytics, but never send names, emails or notes to it. The scripts do not push anything to `dataLayer`.
 - Names and notes are always inserted with `textContent`. The only `innerHTML` is the generated QR svg on the card page.
 
-## Campaign landing pages
+## The landing page
 
-- `/gift/for-parents/` (`src/pages/gift-for-parents.html`, `src/css/gift-for-parents.css`, `src/js/gift-for-parents.js`) is the ad landing page for gift buyers (grandparents, friends, shower guests). It speaks to the giver, runs all year and makes no API calls. `#holiday-banner` (sticky, links to the prices) shows only from November 15 to December 31. The framed drawings are static markup generated with the frame code in `src/js/home.js`.
-- Every CTA hands off to `/gift/?from=parents[&product=year|year_book]` and writes the typed details to `sessionStorage["momora-gift-prefill"]`. `gift-script.js` reads that key once on a normal visit, then deletes it. `?product=` picks the product. Filling in the card preselects "I'll give it myself".
-- The card preview must match the real card at `/gift/card/`. Both use `src/js/gift-card-extras.js`: the kids' names and the photo for the front live in `sessionStorage["momora-gift-card"]` (the photo resized to 1500 px in the browser) and are never sent to a server. `fitNote` sizes the note to fill the space above the QR strip, so change both card layouts together. They survive checkout in the same tab; on another device the buyer adds them again on the card page.
-- A new campaign or language version: copy the page, add it to `GIFT_PAGES` and the options branch in `build.js`, and reuse the same prefill key. Keep the prices, the refund terms and the book shipping countries in step with `/gift/`.
+- `/gift/` speaks to the giver (friends, family, shower guests), not the parent, and works all year. `#holiday-banner` (sticky, links to the prices) shows only from November 15 to December 31. The framed drawings are static markup generated with the frame code in `src/js/home.js`.
+- The card maker must match the real card at `/gift/card/`. Both use `src/js/gift-card-extras.js`. `fitNote` sizes the note to fill the space above the QR strip, so change both card layouts together.
+- Browser storage: `sessionStorage["momora-gift-draft"]` holds the parents, giver and note (also sent with `create_checkout`). `sessionStorage["momora-gift-card"]` holds the kids' names and the photo (resized to 1500 px), which are never sent to a server. They survive checkout in the same tab; on another device the buyer adds them again on the card page.
+- A campaign or language version: copy the page and add it to `GIFT_PAGES` and the options branch in `build.js`. Keep prices, refund terms and book shipping countries in step.
 
 ## Extending
 

@@ -55,11 +55,14 @@
   }
 
   function render(gift) {
+    if (gift.status === "needs_setup") {
+      return problem("Your card needs a few details first.", "Open your gift to add the names and your note.");
+    }
     if (gift.status !== "ready_to_give" || !gift.claimUrl) {
       return problem(
         "This gift doesn't have a card to print.",
         gift.status === "scheduled" || gift.status === "sent"
-          ? "You chose to email this gift, so there is no card. Open your gift to see when it is sent."
+          ? "You chose to email this gift, so there is no card. Open your gift to switch to a card instead."
           : "A card is only available for a gift you give yourself that hasn't been claimed. Open your gift to see where it stands.",
       );
     }

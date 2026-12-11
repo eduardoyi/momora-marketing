@@ -6,7 +6,6 @@ const vm = require("node:vm");
 const read = (file) => fs.readFileSync(file, "utf8");
 const SCRIPTS = {
   common: read("src/js/gift-common.js"),
-  purchase: read("src/js/gift-script.js"),
   manage: read("src/js/gift-manage-script.js"),
   claim: read("src/js/gift-claim-script.js"),
   card: read("src/js/gift-card-script.js"),
@@ -25,7 +24,7 @@ const flush = async () => {
 
 // A tiny DOM: elements are created on demand by id. Setting innerHTML is
 // recorded so tests can prove user text never goes through it.
-function env({ page, hash = "", search = "", responses = [], stored = null, prefill = null, cardFront = null, extra = {} }) {
+function env({ page, hash = "", search = "", responses = [], cardFront = null, extra = {} }) {
   const nodes = {};
   const calls = [];
   const htmlWrites = [];
@@ -54,10 +53,9 @@ function env({ page, hash = "", search = "", responses = [], stored = null, pref
         return this._html || "";
       },
     });
-  // store.value is the checkout form (momora-gift-form); store.prefill is a campaign page handoff.
-  const store = { value: stored, prefill, front: cardFront };
-  const slot = (key) => ({ "momora-gift-prefill": "prefill", "momora-gift-card": "front" })[key] || "value";
-  const location = { hash, search, pathname: { purchase: "/gift/", manage: "/gift/manage/", claim: "/gift/claim/", card: "/gift/card/" }[page], href: "" };
+  const store = { front: cardFront };
+  const slot = (key) => ({ "momora-gift-card": "front" })[key] || key;
+  const location = { hash, search, pathname: { manage: "/gift/manage/", claim: "/gift/claim/", card: "/gift/card/" }[page], href: "" };
   const context = {
     location,
     history: {
@@ -135,7 +133,7 @@ function dateInput(date) {
 // ---------- shared helpers ----------
 
 test("normalizes gift codes typed with or without dashes, in any case", () => {
-  const { G } = env({ page: "purchase" });
+  const { G } = env({ page: "manage" });
   assert.equal(G.normalizeCode("0123-4567-89ab-cdef"), CODE);
   assert.equal(G.normalizeCode(" 0123 4567 89ab cdef "), CODE);
   assert.equal(G.normalizeCode("O123-4567-89AB-CDEF"), CODE); // O reads as 0
@@ -147,7 +145,7 @@ test("normalizes gift codes typed with or without dashes, in any case", () => {
 });
 
 test("deliverAt is 9:00 local on the chosen day, or now when 9:00 has passed", () => {
-  const { G } = env({ page: "purchase" });
+  const { G } = env({ page: "manage" });
   const now = new Date(2027, 0, 10, 14, 30);
   assert.equal(G.deliverAtFor("2027-02-01", now), new Date(2027, 1, 1, 9, 0).toISOString());
   // Today, before 9:00: still 9:00 today.
@@ -167,128 +165,13 @@ test("deliverAt is 9:00 local on the chosen day, or now when 9:00 has passed", (
 });
 
 test("api sends the anon key and surfaces the error code", async () => {
-  const s = env({ page: "purchase" });
-  s.calls.length = 0;
-  const bad = env({ page: "purchase", responses: [{ status: 404, data: { error: "x", code: "GIFT_NOT_FOUND" } }] });
+  const bad = env({ page: "manage", responses: [{ status: 404, data: { error: "x", code: "GIFT_NOT_FOUND" } }] });
   await assert.rejects(() => bad.G.api("get_manage", { manageToken: "t" }), (e) => e.code === "GIFT_NOT_FOUND" && e.status === 404);
   const [url, body, headers] = bad.calls[0];
   assert.equal(url, "https://example.test/functions/v1/gift-orders");
   assert.deepEqual({ ...body }, { op: "get_manage", manageToken: "t" });
   assert.equal(headers.apikey, "sb_publishable_test");
   assert.equal(headers.Authorization, "Bearer sb_publishable_test");
-});
-
-// ---------- purchase page ----------
-
-function fillCommon(s, extra = {}) {
-  s.nodes["giver-name"].value = " Grandma Jo ";
-  s.nodes["recipient-name"].value = "Maya";
-  s.nodes.note.value = "Welcome to the world.";
-  Object.entries(extra).forEach(([id, value]) => (s.nodes[id].value = value));
-}
-
-test("email delivery posts create_checkout with a 9am local deliverAt and redirects", async () => {
-  const s = env({
-    page: "purchase",
-    responses: [{ data: { success: true, checkoutUrl: "https://checkout.stripe.com/c/pay/cs_123" } }],
-  });
-  fillCommon(s, { "recipient-email": "maya@example.com", "deliver-date": dateInput(localNine(30)) });
-  s.nodes["product-year_book"].checked = true;
-  s.nodes["product-year"].checked = false;
-  await s.submit("gift-form");
-  const [url, body, headers] = s.calls[0];
-  assert.equal(url, "https://example.test/functions/v1/gift-orders");
-  assert.equal(headers.Authorization, "Bearer sb_publishable_test");
-  assert.deepEqual(
-    { ...body },
-    {
-      op: "create_checkout",
-      product: "year_book",
-      delivery: "email",
-      giverName: "Grandma Jo",
-      recipientName: "Maya",
-      note: "Welcome to the world.",
-      recipientEmail: "maya@example.com",
-      deliverAt: localNine(30).toISOString(),
-    },
-  );
-  assert.equal(s.location.href, "https://checkout.stripe.com/c/pay/cs_123");
-});
-
-test("give-myself delivery omits the email fields", async () => {
-  const s = env({
-    page: "purchase",
-    responses: [{ data: { success: true, checkoutUrl: "https://checkout.stripe.com/x" } }],
-  });
-  s.nodes["delivery-self"].checked = true;
-  s.nodes["delivery-email"].checked = false;
-  s.nodes["recipient-email"].value = "ignored@example.com";
-  fillCommon(s);
-  await s.submit("gift-form");
-  const body = s.calls[0][1];
-  assert.equal(body.delivery, "self");
-  assert.equal(body.product, "year");
-  assert.equal("recipientEmail" in body, false);
-  assert.equal("deliverAt" in body, false);
-  assert.equal(body.recipientName, "Maya");
-});
-
-test("purchase page blocks bad input and refuses non-https checkout urls", async () => {
-  const s = env({ page: "purchase", responses: [{ data: { success: true, checkoutUrl: "javascript:alert(1)" } }] });
-  fillCommon(s, { "recipient-email": "not-an-email" });
-  await s.submit("gift-form");
-  assert.equal(s.calls.length, 0);
-  assert.match(s.nodes.message.textContent, /valid email/);
-  s.nodes["recipient-email"].value = "maya@example.com";
-  await s.submit("gift-form");
-  assert.equal(s.location.href, "");
-  assert.match(s.nodes.message.textContent, /try again/);
-  assert.equal(s.nodes.submit.disabled, false);
-});
-
-test("purchase page sets date limits, counts the note, and toggles email fields", () => {
-  const s = env({ page: "purchase" });
-  assert.equal(s.nodes["deliver-date"].value, dateInput(new Date()));
-  assert.equal(s.nodes["deliver-date"].min, dateInput(new Date()));
-  assert.equal(s.nodes["deliver-date"].max, dateInput(new Date(Date.now() + 400 * 86400000)));
-  assert.equal(s.nodes["email-fields"].hidden, false);
-  s.nodes["delivery-self"].checked = true;
-  s.nodes["delivery-self"].handlers.change();
-  assert.equal(s.nodes["email-fields"].hidden, true);
-  s.nodes.note.value = "hello";
-  s.nodes.note.handlers.input();
-  assert.equal(s.nodes["note-count"].textContent, "5 / 600");
-});
-
-test("cancelled checkout restores the saved form and shows a gentle notice", () => {
-  const saved = JSON.stringify({
-    product: "year_book",
-    delivery: "self",
-    "giver-name": "Grandma Jo",
-    "recipient-name": "Maya",
-    note: "Hi",
-  });
-  const s = env({ page: "purchase", search: "?checkout=cancelled", stored: saved });
-  assert.equal(s.nodes["cancel-notice"].hidden, false);
-  assert.equal(s.nodes["giver-name"].value, "Grandma Jo");
-  assert.equal(s.nodes["product-year_book"].checked, true);
-  assert.equal(s.nodes["delivery-self"].checked, true);
-  assert.equal(s.nodes["email-fields"].hidden, true);
-  // A normal visit discards the saved form.
-  const fresh = env({ page: "purchase", stored: saved });
-  assert.equal(fresh.store.value, null);
-  assert.equal(fresh.nodes["giver-name"].value, "");
-});
-
-test("purchase page works when sessionStorage is unavailable", async () => {
-  const s = env({
-    page: "purchase",
-    responses: [{ data: { success: true, checkoutUrl: "https://checkout.stripe.com/x" } }],
-    extra: { sessionStorage: undefined },
-  });
-  fillCommon(s, { "recipient-email": "maya@example.com" });
-  await s.submit("gift-form");
-  assert.equal(s.location.href, "https://checkout.stripe.com/x");
 });
 
 // ---------- manage page ----------
@@ -361,17 +244,15 @@ test("manage page renders each status", async () => {
   assert.equal(scheduled.calls.length, 1); // fragment stays so a bookmark works
   assert.match(scheduled.nodes["gift-title"].textContent, /We'll email Maya on March [45], 2027/);
   assert.equal(scheduled.nodes["fact-email"].textContent, "maya@example.com");
-  assert.equal(scheduled.nodes["delivery-form"].hidden, false);
-  assert.equal(scheduled.nodes["edit-date-field"].hidden, false);
+  assert.equal(scheduled.nodes.edit.hidden, false);
   assert.equal(scheduled.nodes.emailed.hidden, false);
 
   const sent = await manageWith({ status: "sent", deliveredAt: "2027-01-02T12:00:00Z" });
   assert.match(sent.nodes["gift-title"].textContent, /We emailed Maya on January 2, 2027/);
-  assert.equal(sent.nodes["delivery-form"].hidden, false);
-  assert.equal(sent.nodes["edit-date-field"].hidden, true);
+  assert.equal(sent.nodes.edit.hidden, false);
 
   const locked = await manageWith({ status: "scheduled", canChangeDelivery: false });
-  assert.equal(locked.nodes["delivery-form"].hidden, true);
+  assert.equal(locked.nodes.edit.hidden, true);
 
   const ready = await manageWith({
     status: "ready_to_give",
@@ -393,6 +274,8 @@ test("manage page renders each status", async () => {
   const claimed = await manageWith({ status: "claimed", claimedAt: "2027-02-02T12:00:00Z" });
   assert.match(claimed.nodes["gift-title"].textContent, /Maya claimed your gift on February 2, 2027/);
   assert.equal(claimed.nodes["give-box"].hidden, true);
+  const unnamed = await manageWith({ status: "claimed", recipientName: null, claimedAt: "2027-02-02T12:00:00Z" });
+  assert.match(unnamed.nodes["gift-title"].textContent, /^Your gift was claimed on February 2, 2027/);
 
   const refunded = await manageWith({ status: "refunded" });
   assert.match(refunded.nodes["gift-title"].textContent, /refunded/);
@@ -403,65 +286,134 @@ test("manage page renders each status", async () => {
   assert.match(awaiting.nodes["gift-title"].textContent, /waiting for your payment/);
 });
 
-test("changing the email and date sends update_delivery with the 9am rule", async () => {
-  const s = env({
-    page: "manage",
-    hash: "#" + TOKEN,
-    responses: [
-      { data: { ...MANAGE, status: "scheduled" } },
-      { data: { ...MANAGE, status: "scheduled", recipientEmail: "new@example.com" } },
-    ],
-  });
+const UNSET = {
+  status: "needs_setup",
+  delivery: null,
+  giverName: null,
+  recipientName: null,
+  recipientEmail: null,
+  deliverAt: null,
+  note: "",
+  code: DASHED,
+  claimUrl: "https://usemomora.com/gift/claim/#" + DASHED,
+};
+
+function choose(s, delivery) {
+  s.nodes["delivery-self"].checked = delivery === "self";
+  s.nodes["delivery-email"].checked = delivery === "email";
+  s.nodes["delivery-" + delivery].handlers.change();
+}
+
+async function manageFlow(first, ...rest) {
+  const s = env({ page: "manage", hash: "#" + TOKEN, responses: [{ data: { ...MANAGE, ...first } }, ...rest] });
   await flush();
-  s.nodes["edit-email"].value = " New@Example.com ";
-  s.nodes["edit-date"].value = dateInput(localNine(60));
-  await s.submit("delivery-form");
-  assert.deepEqual(
-    { ...s.calls.at(-1)[1] },
-    { op: "update_delivery", manageToken: TOKEN, recipientEmail: "new@example.com", deliverAt: localNine(60).toISOString() },
-  );
-  assert.equal(s.nodes["fact-email"].textContent, "new@example.com");
+  return s;
+}
+
+test("after paying, the details typed on the landing page are already filled in", async () => {
+  const s = await manageFlow({ ...UNSET, giverName: "Nina", recipientName: "Sam and Alex", note: "For the little things." });
+  assert.equal(s.nodes["gift-title"].textContent, "It's yours to give.");
+  assert.equal(s.nodes["setup-form"].hidden, false);
+  assert.equal(s.nodes["recipient-name"].value, "Sam and Alex");
+  assert.equal(s.nodes["giver-name"].value, "Nina");
+  assert.equal(s.nodes.note.value, "For the little things.");
+  assert.equal(s.nodes["delivery-self"].checked, true);
+  assert.equal(s.nodes["email-fields"].hidden, true);
+  // The gift works even if they stop here.
+  assert.equal(s.nodes.quick.hidden, false);
+  assert.equal(s.nodes["quick-url"].href, UNSET.claimUrl);
+  assert.equal(s.nodes["quick-code"].textContent, DASHED);
+  assert.equal(s.nodes["give-box"].hidden, true);
 });
 
-test("an unchanged form sends nothing; a sent gift resends now to the fixed address", async () => {
-  const s = await manageWith({ status: "scheduled" });
-  await s.submit("delivery-form");
-  assert.equal(s.calls.length, 1);
-  assert.match(s.nodes.message.textContent, /Nothing to change/);
+test("setup as a card saves everything and shows the card", async () => {
+  const s = await manageFlow(UNSET, { data: { ...MANAGE, ...UNSET, status: "ready_to_give", delivery: "self", giverName: "Nina", recipientName: "Ada" } });
+  await s.submit("setup-form");
+  assert.equal(s.calls.length, 1); // names are required
+  assert.match(s.nodes.message.textContent, /their name/);
+  s.nodes["recipient-name"].value = " Ada ";
+  s.nodes["giver-name"].value = "Nina";
+  s.nodes["edit-email"].value = "ignored@example.com";
+  await s.submit("setup-form");
+  assert.deepEqual({ ...s.calls.at(-1)[1] }, { op: "set_delivery", manageToken: TOKEN, delivery: "self", giverName: "Nina", recipientName: "Ada", note: "" });
+  assert.equal(s.nodes["give-box"].hidden, false);
+  assert.equal(s.nodes["setup-form"].hidden, true);
+  assert.equal(s.nodes.quick.hidden, true);
+});
 
-  const sent = env({
-    page: "manage",
-    hash: "#" + TOKEN,
-    responses: [
-      { data: { ...MANAGE, status: "sent", deliveredAt: "2027-01-02T12:00:00Z" } },
-      { data: { ...MANAGE, status: "scheduled" } },
-    ],
-  });
-  await flush();
-  sent.nodes["edit-email"].value = "fixed@example.com";
+test("setup as an email sends the 9am rule and the address", async () => {
+  const s = await manageFlow({ ...UNSET, giverName: "Nina", recipientName: "Ada" }, { data: { ...MANAGE, status: "scheduled" } });
+  choose(s, "email");
+  assert.equal(s.nodes["email-fields"].hidden, false);
+  assert.equal(s.nodes["edit-date"].value, dateInput(new Date()));
+  s.nodes["edit-email"].value = " Ada@Example.com ";
+  s.nodes["edit-date"].value = dateInput(localNine(60));
+  await s.submit("setup-form");
+  const body = s.calls.at(-1)[1];
+  assert.equal(body.delivery, "email");
+  assert.equal(body.recipientEmail, "ada@example.com");
+  assert.equal(body.deliverAt, localNine(60).toISOString());
+});
+
+test("details can change until the gift is claimed, including email to card", async () => {
+  const future = localNine(40).toISOString();
+  const s = await manageFlow({ status: "scheduled", deliverAt: future }, { data: { ...MANAGE, status: "scheduled", deliverAt: future } }, { data: { ...MANAGE, ...UNSET, status: "ready_to_give", delivery: "self", recipientName: "Maya" } });
+  assert.equal(s.nodes["setup-form"].hidden, true);
+  assert.equal(s.nodes.edit.hidden, false);
+  await s.click("edit");
+  assert.equal(s.nodes["setup-form"].hidden, false);
+  assert.equal(s.nodes["edit-email"].value, "maya@example.com");
+  await s.submit("setup-form");
+  assert.equal(s.calls.at(-1)[1].deliverAt, future); // an unchanged date keeps its exact time
+  assert.match(s.nodes.message.textContent, /Saved/);
+  await s.click("edit");
+  choose(s, "self");
+  await s.submit("setup-form");
+  assert.equal(s.calls.at(-1)[1].delivery, "self");
+  assert.equal("recipientEmail" in s.calls.at(-1)[1], false);
+  assert.equal(s.nodes["give-box"].hidden, false);
+});
+
+test("a sent gift goes out again now to the fixed address", async () => {
+  const s = await manageFlow({ status: "sent", deliveredAt: "2027-01-02T12:00:00Z" }, { data: { ...MANAGE, status: "scheduled" } });
+  await s.click("edit");
+  assert.equal(s.nodes["edit-date-field"].hidden, true);
+  assert.equal(s.nodes["setup-submit"].textContent, "Send it again now");
+  s.nodes["edit-email"].value = "fixed@example.com";
   const before = Date.now();
-  await sent.submit("delivery-form");
-  const body = sent.calls.at(-1)[1];
+  await s.submit("setup-form");
+  const body = s.calls.at(-1)[1];
   assert.equal(body.recipientEmail, "fixed@example.com");
   const at = new Date(body.deliverAt).getTime();
   assert.ok(at >= before && at <= Date.now());
 });
 
 test("a gift that can no longer change reloads with an explanation", async () => {
+  const s = await manageFlow(
+    { status: "scheduled" },
+    { status: 409, data: { error: "x", code: "GIFT_NOT_CHANGEABLE" } },
+    { data: { ...MANAGE, status: "claimed", claimedAt: "2027-02-02T12:00:00Z", canChangeDelivery: false } },
+  );
+  await s.click("edit");
+  await s.submit("setup-form");
+  assert.match(s.nodes.message.textContent, /can't be changed any more/);
+  assert.match(s.nodes["gift-title"].textContent, /claimed/);
+  assert.equal(s.nodes["setup-form"].hidden, true);
+});
+
+test("right after payment the page waits for our own records before asking anything", async () => {
   const s = env({
     page: "manage",
-    hash: "#" + TOKEN,
+    search: "?session_id=cs_test_abc123",
     responses: [
-      { data: { ...MANAGE, status: "scheduled" } },
-      { status: 409, data: { error: "x", code: "GIFT_NOT_CHANGEABLE" } },
-      { data: { ...MANAGE, status: "claimed", claimedAt: "2027-02-02T12:00:00Z", canChangeDelivery: false } },
+      { data: { success: true, status: "paid", manageToken: TOKEN } },
+      { data: { ...MANAGE, ...UNSET, status: "awaiting_payment", code: null, claimUrl: null } },
+      { data: { ...MANAGE, ...UNSET } },
     ],
   });
   await flush();
-  s.nodes["edit-email"].value = "x@example.com";
-  await s.submit("delivery-form");
-  assert.match(s.nodes.message.textContent, /can't be changed any more/);
-  assert.match(s.nodes["gift-title"].textContent, /claimed/);
+  assert.equal(s.calls.filter((c) => c[1] && c[1].op === "get_manage").length, 2);
+  assert.equal(s.nodes["gift-title"].textContent, "It's yours to give.");
 });
 
 test("names and notes are rendered as text, never markup", async () => {
@@ -650,6 +602,9 @@ test("card is withheld unless the gift is ready to give", async () => {
   assert.equal(s.nodes.ready.hidden, true);
   assert.equal(s.nodes.problem.hidden, false);
   assert.equal(s.nodes["manage-link"].href, "/gift/manage/#" + TOKEN);
+  const unset = env({ page: "card", hash: "#" + TOKEN, responses: [{ data: { ...MANAGE, ...UNSET } }] });
+  await flush();
+  assert.match(unset.nodes["problem-title"].textContent, /few details first/);
   const none = env({ page: "card", hash: "" });
   assert.equal(none.nodes.problem.hidden, false);
   assert.equal(none.calls.length, 0);
@@ -674,26 +629,6 @@ test("private pages are noindex, no-referrer, and carry no analytics", () => {
   assert.match(read("src/pages/gift.html"), /{{HEAD}}/);
 });
 
-test("a campaign page prefill fills the form once and picks the product from the link", () => {
-  const prefill = JSON.stringify({
-    delivery: "email",
-    "giver-name": "Grandma Rosa",
-    "recipient-name": "Sam and Alex",
-    note: "Merry Christmas",
-    "deliver-date": "2026-12-25",
-  });
-  const s = env({ page: "purchase", search: "?from=parents&product=year_book", prefill });
-  assert.equal(s.nodes["giver-name"].value, "Grandma Rosa");
-  assert.equal(s.nodes["recipient-name"].value, "Sam and Alex");
-  assert.equal(s.nodes["deliver-date"].value, "2026-12-25");
-  assert.equal(s.nodes["product-year_book"].checked, true);
-  assert.equal(s.nodes["delivery-email"].checked, true);
-  assert.equal(s.store.prefill, null);
-  // An unknown product in the link is ignored.
-  const odd = env({ page: "purchase", search: "?product=lifetime" });
-  assert.equal(odd.nodes["product-year_book"].checked, false);
-});
-
 test("the card front shows the names and photo from this tab, and never sends them", async () => {
   const front = JSON.stringify({ children: "Maya and Theo", photo: "data:image/jpeg;base64,AAAA" });
   const s = env({ page: "card", hash: "#" + TOKEN, cardFront: front, responses: [{ data: READY }] });
@@ -714,41 +649,103 @@ test("the card front shows the names and photo from this tab, and never sends th
   assert.equal(odd.nodes["card-photo-box"].hidden, true);
 });
 
-function landing() {
+function landing({ responses = [], search = "", session = {}, noStorage = false } = {}) {
   const nodes = {};
-  const store = {};
+  const store = { ...session };
+  const calls = [];
   const node = (id) =>
-    (nodes[id] ||= { id, value: "", handlers: {}, addEventListener(t, f) { this.handlers[t] = f; }, getAttribute: () => null });
+    (nodes[id] ||= {
+      id,
+      value: "",
+      style: {},
+      handlers: {},
+      addEventListener(t, f) { this.handlers[t] = f; },
+      getAttribute: () => (id === "buy-year" ? "year" : "year_book"),
+      scrollIntoView() { calls.push(["scroll", id]); },
+    });
+  const buttons = ["buy-book", "buy-bundle", "buy-year"].map(node);
   const context = {
-    window: {},
-    document: { getElementById: node, querySelectorAll: () => [node("pv-continue"), node("cta")] },
-    sessionStorage: {
-      getItem: (key) => store[key] || null,
-      setItem: (key, value) => (store[key] = value),
-      removeItem: (key) => delete store[key],
+    window: { MOMORA_GIFT_CONFIG: { url: "https://example.test", anonKey: "k" }, handlers: {}, addEventListener(t, f) { this.handlers[t] = f; } },
+    document: { getElementById: node, querySelectorAll: () => buttons },
+    location: { search, pathname: "/gift/", href: "" },
+    history: { replaceState: (...args) => calls.push(["history", ...args]) },
+    fetch: async (url, opts) => {
+      calls.push([url, JSON.parse(opts.body)]);
+      const r = responses.shift();
+      if (r instanceof Error) throw r;
+      return { ok: true, status: 200, json: async () => r };
     },
+    URLSearchParams,
+    sessionStorage: noStorage
+      ? undefined
+      : {
+          getItem: (key) => store[key] || null,
+          setItem: (key, value) => (store[key] = value),
+          removeItem: (key) => delete store[key],
+        },
   };
   vm.createContext(context);
+  vm.runInContext(SCRIPTS.common, context);
   vm.runInContext(SCRIPTS.extras, context);
-  vm.runInContext(read("src/js/gift-for-parents.js"), context);
-  return { node, store, api: context.window.MomoraGiftForParents };
+  vm.runInContext(read("src/js/gift-landing.js"), context);
+  return { node, store, calls, location: context.location, window: context.window, api: context.window.MomoraGiftLanding };
 }
+const PAY = { success: true, checkoutUrl: "https://checkout.stripe.com/c/pay/cs_123" };
 
-test("landing page: the card preview hands off names, note and a printed card", () => {
-  const { node, store } = landing();
-  node("cta").handlers.click();
-  assert.deepEqual(JSON.parse(store["momora-gift-prefill"]), {}); // untouched: checkout keeps its defaults
-  node("pv-parents").value = "Sam and Alex";
-  node("pv-parents").handlers.input();
-  assert.equal(node("out-to").textContent, "For Sam and Alex");
-  assert.equal(node("out-title").textContent, "The story of your family"); // no sample child on a real card
-  assert.equal(node("flip").checked, true);
-  node("pv-children").value = "Maya and Theo";
-  node("pv-children").handlers.input();
-  assert.equal(node("flip").checked, false);
-  node("pv-continue").handlers.click();
-  assert.deepEqual(JSON.parse(store["momora-gift-prefill"]), { delivery: "self", "recipient-name": "Sam and Alex" });
-  assert.equal(JSON.parse(store["momora-gift-card"]).children, "Maya and Theo");
+test("landing page: a plan button goes straight to payment with nothing to fill in", async () => {
+  const s = landing({ responses: [PAY] });
+  await s.node("buy-year").handlers.click();
+  assert.deepEqual({ ...s.calls[0][1] }, { op: "create_checkout", product: "year" });
+  assert.equal(s.location.href, PAY.checkoutUrl);
+});
+
+test("landing page: the card maker's names and note go along; the kids' names and photo don't", async () => {
+  const s = landing({ responses: [PAY] });
+  s.node("pv-parents").value = "Sam and Alex";
+  s.node("pv-parents").handlers.input();
+  assert.equal(s.node("out-to").textContent, "For Sam and Alex");
+  assert.equal(s.node("out-title").textContent, "The story of your family"); // no sample child on a real card
+  assert.equal(s.node("flip").checked, true);
+  s.node("pv-giver").value = "Nina";
+  s.node("pv-note").value = "Hi";
+  s.node("pv-children").value = "Maya and Theo";
+  s.node("pv-children").handlers.input();
+  assert.equal(s.node("flip").checked, false);
+  s.node("preview-form").handlers.submit({ preventDefault() {} });
+  assert.equal(s.node("card-saved").hidden, false);
+  assert.deepEqual(s.calls.at(-1), ["scroll", "gift"]);
+  await s.node("buy-bundle").handlers.click();
+  assert.deepEqual({ ...s.calls.at(-1)[1] }, {
+    op: "create_checkout", product: "year_book", recipientName: "Sam and Alex", giverName: "Nina", note: "Hi",
+  });
+  assert.equal(JSON.parse(s.store["momora-gift-card"]).children, "Maya and Theo");
+});
+
+test("landing page: a cancelled payment brings the card back", () => {
+  const s = landing({
+    search: "?checkout=cancelled",
+    session: { "momora-gift-draft": JSON.stringify({ parents: "Sam", giver: "Nina", note: "Hi" }), "momora-gift-card": '{"children":"Maya"}' },
+  });
+  assert.equal(s.node("cancel-notice").hidden, false);
+  assert.equal(s.node("out-to").textContent, "For Sam");
+  assert.equal(s.node("out-title").textContent, "The story of Maya");
+  assert.equal(s.node("pv-note").value, "Hi");
+});
+
+test("landing page: a failed or unsafe checkout says so and can be retried", async () => {
+  const s = landing({ responses: [new Error("offline"), { success: true, checkoutUrl: "javascript:alert(1)" }, PAY], noStorage: true });
+  for (let i = 0; i < 2; i++) {
+    await s.node("buy-bundle").handlers.click();
+    assert.equal(s.location.href, "");
+    assert.match(s.node("buy-bundle-msg").textContent, /try again/);
+    assert.equal(s.node("buy-bundle").disabled, false);
+  }
+  await s.node("buy-bundle").handlers.click();
+  assert.equal(s.location.href, PAY.checkoutUrl);
+  // Back from Stripe: the buttons work again.
+  assert.equal(s.node("buy-bundle").disabled, true);
+  s.window.handlers.pageshow({ persisted: true });
+  assert.equal(s.node("buy-bundle").disabled, false);
 });
 
 test("landing page: the holiday banner only shows in season", () => {

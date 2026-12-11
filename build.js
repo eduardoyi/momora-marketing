@@ -181,8 +181,7 @@ const GIFT_PAGES = {
     'gift': 'gift',
     'gift-manage': 'gift/manage',
     'gift-claim': 'gift/claim',
-    'gift-card': 'gift/card',
-    'gift-for-parents': 'gift/for-parents'
+    'gift-card': 'gift/card'
 };
 
 // Copy static assets to dist
@@ -276,27 +275,16 @@ function copyStaticFiles() {
                 const config = JSON.stringify({ url: process.env.MOMORA_SUPABASE_URL || '', anonKey: process.env.MOMORA_SUPABASE_ANON_KEY || '' }).replace(/</g, '\\u003c');
                 const configScript = '<script>window.MOMORA_GIFT_CONFIG=' + config + ';</script>';
                 if (filename === 'gift') {
-                    const title = 'Gift Momora: a year of Momora Plus';
-                    const description = 'Give a parent a year of Momora Plus, with an optional printed memory book. We email it on the day you choose, or you give it yourself with a printable card.';
-                    options = {
-                        title,
-                        description,
-                        activeFaq: '',
-                        extraCss: '<link rel="stylesheet" href="/css/gift.css">',
-                        extraHead: buildSocialHead({ urlPath: '/gift/', title, description }) + '\n' + configScript,
-                        extraScripts: '<script src="/js/gift-common.js"></script>\n    <script src="/js/gift-script.js"></script>'
-                    };
-                } else if (filename === 'gift-for-parents') {
-                    // Ad landing page for gift buyers; hands off to /gift/ (no API calls of its own).
+                    // The gift landing page. Its plan buttons go straight to Stripe Checkout.
                     const title = 'A gift for new parents: a baby book that fills itself in';
                     const description = 'Give new parents a year of Momora, the private app that turns the photos on their phone into a baby book, films and memories they can keep. From $59.99, or $119 with a printed memory book.';
                     options = {
                         title,
                         description,
                         activeFaq: '',
-                        extraCss: '<link rel="stylesheet" href="/css/gift-for-parents.css">',
-                        extraHead: buildSocialHead({ urlPath: '/gift/for-parents/', title, description }),
-                        extraScripts: '<script src="/js/gift-card-extras.js"></script>\n    <script src="/js/gift-for-parents.js"></script>'
+                        extraCss: '<link rel="stylesheet" href="/css/gift-landing.css">',
+                        extraHead: buildSocialHead({ urlPath: '/gift/', title, description }) + '\n' + configScript,
+                        extraScripts: '<script src="/js/gift-common.js"></script>\n    <script src="/js/gift-card-extras.js"></script>\n    <script src="/js/gift-landing.js"></script>'
                     };
                 } else {
                     options = { extraHead: configScript };

@@ -1,4 +1,4 @@
-/* Gift Momora landing page for gift buyers (/gift/for-parents/). */
+/* Gift Momora landing page for gift buyers (/gift/). */
 .gx * { box-sizing: border-box; }
 .gx main { --wrap: 1120px; padding-bottom: clamp(4rem, 8vw, 6rem); }
 .gx :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
@@ -12,13 +12,19 @@
 .gx-sub { font-size: 1.1rem; line-height: 1.65; color: var(--muted); max-width: 40rem; margin: 1.1rem 0 0; text-wrap: pretty; }
 .gx-fine { font-size: .85rem; color: var(--muted); margin: .9rem 0 0; }
 
-.gx-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: 12px 26px; border-radius: 14px; background: var(--pink); color: #fff; font: 700 1.05rem/1.2 var(--body); box-shadow: 0 4px 0 var(--pink-dark); transition: transform .12s, box-shadow .12s, background .12s; }
+.gx-btn { border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: 12px 26px; border-radius: 14px; background: var(--pink); color: #fff; font: 700 1.05rem/1.2 var(--body); box-shadow: 0 4px 0 var(--pink-dark); transition: transform .12s, box-shadow .12s, background .12s; }
 .gx-btn:hover { color: #fff; background: var(--pink-dark); }
 .gx-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--pink-dark); }
 .gx-btn--big { width: 100%; max-width: 440px; min-height: 60px; font-size: 1.15rem; }
 .gx-quote a, .gx-faq a { color: var(--pink-dark); }
 .gx-try { color: var(--pink-dark); display: block; margin-top: .9rem; font-size: .95rem; }
 
+.gx-btn:disabled { opacity: .65; cursor: default; }
+.gx-msg { margin: .8rem 0 0; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.gx-msg:empty { display: none; }
+.gx-notice { width: fit-content; max-width: 46rem; margin: 1.4rem 0 0; padding: 12px 18px; border-radius: 12px; background: var(--yellow); color: var(--ink); font-weight: 600; line-height: 1.5; }
+.gx-notice[hidden] { display: none; }
+.gx-after { margin-top: 1.6rem; font-size: 1rem; line-height: 1.6; }
 .gx-btn--quiet { background: #fff; color: var(--pink-dark); box-shadow: inset 0 0 0 2px var(--pink); }
 .gx-btn--quiet:hover { background: #fdeaf1; color: var(--pink-dark); }
 .gx-btn--quiet:active { box-shadow: inset 0 0 0 2px var(--pink); }
