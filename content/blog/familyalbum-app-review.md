@@ -31,7 +31,7 @@ authorAvatar: /assets/images/blog/authors/adriana-maronese.jpg
 
 ## FamilyAlbum app review: the short verdict
 
-FamilyAlbum is a good free choice if your main goal is getting baby photos and videos to grandparents privately. The free plan gives you unlimited storage in an invite-only album, and one paid subscription covers everyone in it. The trade-offs: free videos are capped at two minutes, free albums show third-party ads, uploads are slightly resized, and saving photos in bulk needs the top Premium Family Pro plan ($10.99 a month).
+FamilyAlbum is a good free choice if your main goal is getting baby photos and videos to grandparents privately, especially [grandparents who live far away](/blog/long-distance-grandparents/). The free plan gives you unlimited storage in an invite-only album, and one paid subscription covers everyone in it. The trade-offs: free videos are capped at two minutes, free albums show third-party ads, uploads are slightly resized, and saving photos in bulk needs the top Premium Family Pro plan ($10.99 a month).
 
 Everything below was checked on FamilyAlbum's own Premium page, help center, privacy page and app store listings in November 2026. A disclosure: we make Momora, a competing family-memory app, so read our take with that in mind.
 

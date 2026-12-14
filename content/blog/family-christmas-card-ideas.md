@@ -154,7 +154,7 @@ For the back, two or three lines is plenty. One specific thing from each kid, on
 
 [Momora's holiday card](/holiday-cards/) is a printed 5x7 card with one family photo on the front. Momora suggests photos from what you've saved, and you can pick any of them. The back has a letter about your year, drafted in classic, warm and playful versions you can edit. A QR code plays a short film of your year in any phone browser if you've saved at least 20 moments and 12 photos or illustrations. Otherwise the card prints without the code. It's available in the US and Canada.
 
-Three short lines about real things your kids did will tell the grandparents plenty.
+Three short lines about real things your kids did will tell the grandparents plenty, especially [grandparents who live far away](/blog/long-distance-grandparents/).
 
 ## Family Christmas Card FAQ
 
