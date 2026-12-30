@@ -61,7 +61,7 @@ The Short Years is the closest match to Qeepsake's "answer a question, get a boo
 
 As of November 2026, [the book costs from $129](https://www.theshortyearsbooks.com/shop/the-short-years-baby-book), with a fabric cover, three rings, 19 chapters covering [pregnancy](/blog/pregnancy-journal-entries/) through the first birthday, and printing and shipping of the pages included. The Toddler Years add-on, which extends the book through age five, is $89 at purchase or $99 later. The app itself is free.
 
-The limitation is shape. It's one structured book with fixed chapters, so the funny thing your toddler said in month 14 needs a home outside the first-year chapters unless you add The Toddler Years. The site doesn't describe family sharing.
+The limitation is shape. It's one structured book with fixed chapters, so the funny thing your toddler said in month 14 needs a home outside the first-year chapters unless you add The Toddler Years. The site doesn't describe family sharing. Our [review of The Short Years](/blog/the-short-years-review/) covers the extras and what parents complain about.
 
 ## 2. BabyPage: milestone pages you edit and print
 
